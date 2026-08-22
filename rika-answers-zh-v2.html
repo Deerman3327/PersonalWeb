@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uniquely Rika · Rika 的完整答案</title><style>
+:root{color-scheme:light dark;--bg:#f6f6f2;--card:#fff;--text:#1b1b19;--muted:#77766d;--line:#deddd4;--accent:#7a3f59;--accentbg:#f0e2e8} @media(prefers-color-scheme:dark){:root{--bg:#171815;--card:#20211e;--text:#f2f2ed;--muted:#aaa99f;--line:#3b3d37;--accent:#d79ab4;--accentbg:#3a2831}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}.w{max-width:860px;margin:auto;padding:28px 14px 70px}h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 12px}p{color:var(--muted)}button{font:inherit;min-height:46px;padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.q{font-size:17px;font-weight:750;margin-bottom:12px}.opt{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:7px 0}.sel{border-color:var(--accent);background:var(--accentbg);color:var(--accent);font-weight:750}.badge{display:inline-block;background:var(--accentbg);color:var(--accent);border-radius:999px;padding:5px 10px;font-weight:800;margin:8px 0 10px}.orig{border-left:3px solid var(--accent);padding:10px 12px;background:var(--bg);border-radius:8px;margin-top:12px}.lab{font-size:12px;color:var(--muted);margin-bottom:4px}.hidden{display:none}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.note{font-size:13px;color:var(--muted)}
+</style></head><body><main class="w"><h1>Rika 的完整问卷答案</h1><p>这里按《Uniquely Rika》Appendix A 展示：每一道题、全部选项、Rika 的答案，以及她在 Appendix A 中逐题解释的完整中文翻译。</p><div class="top"><button id="toggle" type="button">显示 Rika 的答案</button><span class="note">无需填写问卷即可查看</span></div><section id="list" class="hidden"></section></main><script>
+const Q=[
+['我会幻想男人随时听候女人差遣',['经常','偶尔','从不']],
+['与高潮相比，我更愿意得到一次高质量的全身按摩',['大多数时候','有时候','从不']],
+['我认为“界限”和安全词是 D/s 关系的重要组成部分',['同意','不同意','只在游戏 / 场景时间适用']],
+['主导方应该控制臣服方的性释放',['一天 24 小时、一周 7 天、一年 52 周','只在我们玩的时候','从不；他应当可以随时自行高潮']],
+['女人被一个被要求这么做的男人口头取悦，会让我极度兴奋，而且会提升双方的满足',['强烈同意','有些同意','不同意']],
+['作为一种带玩乐性质的“折磨”，我可能会喜欢以下内容（可多选）',['鞭子','乳夹','蜡','电刺激','挑逗','拒绝 / 延迟满足','饥饿 / 口渴','严格束缚','挠痒','以上都不喜欢']],
+['臣服方应该在经济上依赖主导方',['同意','仅限由主导方控制的零用钱制度','不同意']],
+['一个已经被拒绝自己高潮的男人，再去口头取悦女人，对我来说是一种强烈的性幻想',['强烈同意','有些同意','没什么区别','不同意，反而很倒胃口']],
+['主导女性可以因为担心伴侣对请求的反应和感受，而限制自己提出的要求',['始终同意','有时候同意','不同意']],
+['女性可以通过观察臣服方的反应，判断自己“主导者”这个角色做得好不好',['始终同意','有时候同意','不同意']],
+['如果臣服方没有迅速回应请求、情绪低落，或者行动拖沓，主导方应该',['更温柔、更不强势地再请求一次','想办法让他重新进入臣服状态','更坚定，但最后自己把事情做了','更坚定，坚持要求他服从','惩罚他']],
+['如果臣服方完成了预先设定的目标，似乎“赚到”了一次高潮，主导方应该',['给他——这是他赚来的，拒绝会打击未来积极性','有时仍拒绝，只为了证明谁说了算','我不认同用预设目标换取奖励']],
+['应该把臣服方视为一个有真实感受和意见的真实的人',['始终如此','有时把他当作没有重要感受与意见的物件，会很有趣','从不；他应该始终被当作物件']],
+['如果主导方确实需要严肃地“惩罚”伴侣，一个好的惩罚是',['鞭打 / 藤条','让他坐墙角','暂时不允许他服务她','让他很长时间不能高潮']],
+['如果主导方故意制造某种处境，使臣服男人感到不舒服或难以完成任务，这会增加双方的快感',['强烈同意','有些同意','不同意']],
+['臣服方有权挑战主导方',['强烈同意','有些同意','不同意']],
+['一个女人完全可能爱自己的伴侣，同时仍然想羞辱他或让他受点苦',['强烈同意','有些同意','不同意']],
+['让一个男人完成他其实并不喜欢的行为，会增加双方的快乐',['强烈同意','有些同意','不同意']],
+['对女性而言，男人在什么时候为她提供性服务最令人兴奋？',['他高潮之后','他高潮之前','她已经告诉他“你不会得到高潮”之后','她知道自己准备拒绝他的高潮，但他还不知道的时候']],
+['绑住臣服方，最大的兴奋点在于',['看见他完全无助、彻底任她摆布，知道他无法阻止她做任何她选择的事','女人可以自由地挑起他对她的欲望，而他如果没有她允许就无法满足这些欲望','把他留在越来越不舒服的处境中，直到她决定释放他，这种心理权力感','我其实不太喜欢男人处于这么无助的状态；不过如果他喜欢，而且她喜欢他的反应，我可以接受']],
+['臣服方应该在以下情况向伴侣请求许可',['做任何并非直接源于她命令的事','做符合自己利益的事；但如果他真的只是考虑她的利益，就不必询问','在双方正在玩的游戏语境中做某些事','从不。除非明确要求，否则男人不应该需要事事申请许可']],
+['如果臣服方表示自己因主导方施加的某种处境或处理而感到不适或疼痛，而主导方判断他没有受伤危险，她应该',['心疼他，并停止','调整处理方式，减轻不适','按原样继续，无视他的评论','增强处理，让他求她停下']]
+];
+const A=['A','B','A','A','A','All but G','B','A','C','C','D','C','A, or B','C','A','B','B','A','D','A','B','D'];
+const S=[[0],[1],[0],[0],[0],[0,1,2,3,4,5,7,8,9],[1],[0],[2],[2],[3],[2],[0,1],[2],[0],[1],[1],[0],[3],[0],[1],[3]];
+const E=[
+"我几乎一直都是这么想的。",
+"性当然很棒……不过一次舒服的全身按摩……嗯，太享受了！",
+"在 D/s 关系里并不需要设置这些界限。这讲的是他能为我做什么……没有必要对这一点加以限制。",
+"对我而言，这绝对是真的。我不希望他未经我的批准就获得释放。他已经把自己的高潮交给我了……现在它是我的！",
+"我是个控制欲和权力欲都很强的人。",
+"我无法想象让自己爱的人挨饿。不过，我会控制什么东西可以进入他的嘴里。",
+"我可不想让他身上一分钱都没有；那样还得由我来管理他所有的钱，反而给我增加工作量。不过，他会自己制定预算，然后交给我审批，我再把他需要的钱给他。我知道预算里不会给额外的随意开支留下多少余地。",
+"我很喜欢在他被拒绝释放的时候，自己尽情享受。",
+"不。我或许会考虑他的感受，但我不会让这些感受束缚住我。",
+"D/s 的意思是，他努力取悦我。他做得是否成功，要看我对他付出的反应，而不是反过来由他的反应判断我做得好不好。",
+"第一步，是坚持让他把这件事做完，并把态度调整好。如果这样仍然不起作用，我才会惩罚他，而我采用的惩罚只会是剥夺他为我服务的权利。我不会因为他的表现而被迫去给他安排一个“场景”，哪怕那种“惩罚”看起来很严厉。",
+"我不用奖励制度。他不会被事先承诺任何礼物，也不会因为完成了什么就“赚到”一份礼物。这是一道陷阱题……如果你也是出于这个理由选择 C，那你已经很上道了！",
+"我始终把他当作一个人来对待——我们底层的基础关系（Foundation Relationship）要求如此。不过，我有时候也很享受把他物化。",
+"唯一真正严肃的惩罚，是剥夺他臣服的权利。清单里的其他任何惩罚，都可能迎合他的幻想世界，从而忽略在权力交换中维持我主导位置的重要性。这是一种非常严肃的惩罚，只会作为最后手段使用。在那之前，我会先努力让他理解：他的不当行为怎样让我的生活变得更麻烦、显然没有取悦我，而且也让他作为臣服者显得很失职。",
+"我就是喜欢！",
+"男人偶尔挑战我没问题，但有三个条件：a. 不能成为习惯；b. 我可以随时终止这种挑战，包括事先就禁止；c. 我的决定最终算数。如果我不认同他的理由，我完全期待他服从我的意志。",
+"我真正喜欢施加的羞辱和痛苦是有限度的。这些东西很容易变成一种比较“男性中心”的活动，所以我不会总是使用它们。",
+"好吧……就是很享受。",
+"几乎和 C 不相上下，不过，有一种特别的感觉来自：我知道那个惊喜马上就要发生，而他还不知道。",
+"不留情。看他眼里的那个神情，千金不换。",
+"我更愿意给伴侣这样的自由：只要他真心认为某个行动符合我的最佳利益，他就可以自行采取行动。我没兴趣控制他的每一个念头和每一个动作，只要那些念头和行动都聚焦在满足我的需要上。另一方面，如果他想做的是为了自己……那就让他先来请求许可。",
+"一旦他表示自己不舒服，而我又知道他没有任何危险，他的一层防线就已经松动了。这正是该把螺丝再拧紧一点的时候。他已经开口了，也已经准备好求饶……现在只差一点额外的“激励”。"
+];
+const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let shown=false;const list=document.getElementById('list'),btn=document.getElementById('toggle');function render(){list.innerHTML=Q.map((x,i)=>`<article class="card"><div class="q">${i+1}. ${x[0]}</div><div class="badge">Rika：${A[i]}</div>${x[1].map((o,j)=>`<div class="opt ${S[i].includes(j)?'sel':''}">${L[j]}. ${o}${S[i].includes(j)?' ✓':''}</div>`).join('')}<div class="orig"><div class="lab">Rika 的解释（Appendix A，完整中文翻译）</div><div>${E[i]}</div></div></article>`).join('')};btn.addEventListener('click',()=>{shown=!shown;list.classList.toggle('hidden',!shown);btn.textContent=shown?'隐藏 Rika 的答案':'显示 Rika 的答案';if(shown&&!list.innerHTML)render()});
+</script></body></html>
