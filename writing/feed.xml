@@ -11,6 +11,8 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/phone-product-codes/</guid>
       <description>从 SKU、MPART、PPART、PSPART 聊聊手机行业的产品主数据与供应链管理</description>
       <pubDate>Thu, 10 Dec 2026 13:02:50 +0000</pubDate>
+      <category>商业</category>
+      <category>GTM</category>
     </item>
     <item>
       <title>企业如何评价一个人的价值。</title>
@@ -18,6 +20,8 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/performance-management/</guid>
       <description>关于 KPI、PBC、OKR的异同思考</description>
       <pubDate>Thu, 10 Dec 2026 12:29:54 +0000</pubDate>
+      <category>商业</category>
+      <category>GTM</category>
     </item>
     <item>
       <title>为什么 AI 和我聊天时很聪明，做起报告却很空洞？</title>
@@ -25,13 +29,7 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-and-writing/</guid>
       <description>我的思考没有消失，只是淹没在了另外900个字里。</description>
       <pubDate>Wed, 09 Dec 2026 15:39:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>AI 什么都会做了，我却更烦了</title>
-      <link>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</link>
-      <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</guid>
-      <description>在追赶和Fomo中间的反思</description>
-      <pubDate>Thu, 07 May 2026 13:10:19 +0000</pubDate>
+      <category>AI</category>
     </item>
     <item>
       <title>AI Is Making Implementation Cheap</title>
@@ -39,6 +37,15 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/implementation-is-cheap/</guid>
       <description>I have had a strange feeling recently.I used to think that being able to make things was a har…</description>
       <pubDate>Thu, 07 May 2026 13:23:23 +0000</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>AI 什么都会做了，我却更烦了</title>
+      <link>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</link>
+      <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</guid>
+      <description>在追赶和Fomo中间的反思</description>
+      <pubDate>Thu, 07 May 2026 13:10:19 +0000</pubDate>
+      <category>AI</category>
     </item>
     <item>
       <title>EP.5 | 我的投资初探：通往财富自由的学习笔记（一）</title>
@@ -46,6 +53,7 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/investing-notes/</guid>
       <description>最近，随着即将步入职场，我开始认真思考如何规划自己的财务。几个月前，和好朋友鸭鸭聊起她的“十年财富自由”梦想，也让我有所触动，开始琢磨如何更好地开源节流，争取尽早实现财富积累，过上自由舒适…</description>
       <pubDate>Fri, 18 Jul 2025 00:00:00 +0800</pubDate>
+      <category>投资</category>
     </item>
     <item>
       <title>EP.4 | AI实践与思考（三）：AI陪伴型硬件的设计思路</title>
@@ -53,6 +61,8 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-companions/</guid>
       <description>“人类并不总是需要被帮助，有时只是需要被陪着。” ————记一次AGI大会上的圆桌对话：AI原生的硬件创业，正在面对哪些关键问题 📍记录自 AGI Playground 2025 · Da…</description>
       <pubDate>Fri, 27 Jun 2025 00:00:00 +0800</pubDate>
+      <category>产品</category>
+      <category>AI</category>
     </item>
     <item>
       <title>EP.3 | AI实践与思考（二）：编程世界中的乐高积木，我是如何使用低代码平台进行开发</title>
@@ -60,6 +70,7 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/low-code/</guid>
       <description>本文基于我在 MIS3012《LLMs in Business》课程中的实战项目，同时结合了我在 Plaud AI 的实习体验，讲述一个从用户痛点出发，用低代码平台 Dify 搭建出完整 …</description>
       <pubDate>Fri, 02 May 2025 00:00:00 +0800</pubDate>
+      <category>AI</category>
     </item>
     <item>
       <title>EP. 2 | AI笔记（一）：从耶鲁课堂到YoYo助手，AI发展的瓶颈和未来在哪里</title>
@@ -67,6 +78,8 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-in-practice/</guid>
       <description>大家好，我是德曼，欢迎来到我的毕业回顾系列第二篇（EP2）。 过去两三年，AI 的发展节奏非常快，从 GPT-3.5 到多模态大模型，从“会说话”到“能动手”，每一次模型升级都带来了应用方…</description>
       <pubDate>Wed, 23 Apr 2025 00:00:00 +0800</pubDate>
+      <category>AI</category>
+      <category>产品</category>
     </item>
     <item>
       <title>EP. 1 | 聊聊我的大学专业：供应链管理</title>
@@ -74,6 +87,7 @@
       <guid>https://personalweb-swart-kappa.vercel.app/writing/supply-chain/</guid>
       <description>大家好，我是德曼，欢迎来到我的毕业回顾系列第一篇（EP1）。 这篇文章我想系统地梳理一下我这四年来所学的本科专业——供应链管理。如果你对这个专业感到陌生，或正处于择业、选专业的阶段，或是已…</description>
       <pubDate>Wed, 16 Apr 2025 00:00:00 +0800</pubDate>
+      <category>商业</category>
     </item>
   </channel>
 </rss>

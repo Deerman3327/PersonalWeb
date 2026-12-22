@@ -4,25 +4,58 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const query = $('.query');
   if (query) {
-    query.hidden = false;
-    const input = $('input',query), entries=all('.entry'), years=all('.year');
-    const fold = s => s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
-    const titles = entries.map(a => fold(a.textContent+a.dataset.extra));
-    function filter() {
-      const q = fold(input.value);
+    const input=$('input',query), entries=all('.entry'), years=all('.year');
+    const filters=$('.filters'), links=all('[data-topic]');
+    const fold=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+    const titles=entries.map(a=>fold(a.textContent+a.dataset.extra));
+    const cats=entries.map(a=>a.dataset.tags.split(' '));
+    let topic='all';
+    function filter(animate=false){
+      const q=fold(input.value);
       let count=0;
-      entries.forEach((a,i) => {
-        a.hidden = !titles[i].includes(q);
-        if (!a.hidden) count++;
+      entries.forEach((a,i)=>{
+        a.hidden=!(topic==='all'||cats[i].includes(topic))||!titles[i].includes(q);
+        if(!a.hidden)count++;
       });
-      for (const year of years) year.hidden = !$('.entry:not([hidden])',year);
-      $('#tally').textContent = '共 '+count+' 篇';
-      $('#empty').hidden = count !== 0;
+      for(const year of years) year.hidden=!$('.entry:not([hidden])',year);
+      for(const a of links){
+        if (a.dataset.topic===topic) a.setAttribute('aria-current','true');
+        else a.removeAttribute('aria-current');
+      }
+      if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        for(const y of years)if(!y.hidden)y.animate?.([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
+      }
+      $('#tally').textContent='共 '+count+' 篇';
+      $('#empty').hidden=count!==0;
     }
-    input.addEventListener('input',filter);
-    $('#empty button').addEventListener('click',()=>{input.value='';filter();input.focus()});
-    window.addEventListener('pageshow',filter);
-    filter();
+    function updateURL(push){
+      const u=new URL(location.href);
+      if(topic==='all')u.searchParams.delete('topic');
+      else u.searchParams.set('topic',topic);
+      if(input.value)u.searchParams.set('q',input.value);
+      else u.searchParams.delete('q');
+      if(u.href!==location.href) history[push?'pushState':'replaceState'](null,'',u);
+    }
+    function restore(){
+      const opts=new URLSearchParams(location.search);
+      const tag=opts.get('topic');
+      topic=links.some(a=>a.dataset.topic===tag)?tag:'all';
+      input.value=opts.get('q')||'';
+      filter();
+    }
+    for(const a of links)a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      if(a.dataset.topic===topic)return;
+      topic=a.dataset.topic;
+      updateURL(true);filter(true);
+    });
+    input.addEventListener('input',()=>{updateURL(false);filter()});
+    $('#empty button').addEventListener('click',()=>{input.value='';updateURL(false);filter();input.focus()});
+    window.addEventListener('pageshow',restore);
+    window.addEventListener('popstate',restore);
+    restore();
+    query.hidden=filters.hidden=false;
     return;
   }
   const prose=$('.prose'), progress=$('.progress');
