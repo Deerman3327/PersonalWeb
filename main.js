@@ -13,7 +13,7 @@
   }
 
   let sceneIndex=0, soundRequested=false;
-  const labels=['SHANTOU','SHENZHEN','SWIMMING'];
+  const labels=['SHANTOU','SHENZHEN','SPORTS'];
   function flip(card,on){
     card.setAttribute('aria-pressed',String(on));
     if(!card.hidden) $('.turn-card span').textContent=on?'翻回正面':'翻到背面';

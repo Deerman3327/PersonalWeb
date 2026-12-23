@@ -264,3 +264,28 @@ html:has(dialog[open]){overflow:hidden}
  .essays a>.i{grid-column:2;grid-row:1/3}
  .issue{font-size:14px}
 }
+
+/* Homepage: two work projects, then four personal projects. */
+#work .project-pairs.by-type{grid-template-columns:minmax(0,1fr);row-gap:1.9em}
+#work .project-sketch{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+#work .pursuits p+p{margin-top:.48em}
+#work .pursuits article>div{min-width:0}
+#work .pursuits h4{text-wrap:balance}
+#work #games .games-caption{font-size:16px;margin:-.4em 0 1em}
+#games .small-shelf span{text-wrap:balance}
+@media(min-width:761px){
+ #work .by-type .pursuits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75em 5.4%}
+}
+.legend .sports-caption{font:italic 600 clamp(19px,2vw,26px)/1 Georgia,serif;color:#113ab1;transform:rotate(-3deg)}
+.contact-note h2{font-size:1.25em}
+.contact-note i{font:italic .8em Georgia,serif;color:var(--blue);margin-left:.4em}
+.contact-note p{margin-top:.2em}
+@media(max-width:760px){
+ #work .project-pairs.by-type{row-gap:1.35em}
+ #work .by-type .pursuits{gap:1.35em}
+ #work .by-type .pursuits h4[lang=en]{font-size:clamp(20px,5.3vw,23px)}
+ #connect .address{column-gap:1.2em}
+}
+@media(min-width:761px) and (max-width:940px){
+ .postcard .reverse{font-size:1.86vw}
+}
