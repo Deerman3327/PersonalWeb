@@ -14,33 +14,21 @@
   });
   if (query) {
     const input=$('input',query), entries=all('.entry');
-    const catalog=$('.catalog'), series=all('.series'), views=all('[data-view]');
-    const bySeries=series.map(section=>[section,Array.from(section.querySelectorAll('.entry'))]);
-    let groups=series, view='series';
-    // Reuse the same links in both views so search and cross-topic filters agree.
+    const views=all('[data-view]'), years=all('.chronological'), series=all('.series');
+    const lists={time:$('.time-list'),series:$('.series-list')};
+    // Preserve the initial publication order, including articles published on the same day.
+    const byTime=years.map(group=>[group,Array.from(group.querySelectorAll('.entry'))]);
+    const bySeries=series.map(group=>[group,entries
+      .filter(entry=>'series-'+entry.dataset.series===group.id)
+      .sort((a,b)=>Number(a.dataset.sequence)-Number(b.dataset.sequence))]);
+    let groups=years, view='time';
     function arrange(next){
       if(view!==next){
-        if(next==='time'){
-          const byYear=new Map();
-          const newest=entries.slice().sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
-          for(const entry of newest){
-            const year=$('time',entry).dateTime.slice(0,4);
-            if(!byYear.has(year)){
-              const group=document.createElement('section');
-              group.className='year chronological';
-              const heading=document.createElement('h2');
-              heading.textContent=year;
-              group.append(heading,document.createElement('div'));
-              byYear.set(year,group);
-            }
-            byYear.get(year).lastElementChild.append(entry);
-          }
-          groups=Array.from(byYear.values());
-        }else{
-          for(const [section,items] of bySeries)section.lastElementChild.append(...items);
-          groups=series;
-        }
-        catalog.replaceChildren(...groups);
+        lists[view].hidden=true;
+        const layout=next==='series'?bySeries:byTime;
+        for(const [section,items] of layout)section.lastElementChild.append(...items);
+        groups=next==='series'?series:years;
+        lists[next].hidden=false;
         view=next;
       }
       for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===view));
@@ -115,7 +103,7 @@
     function updateURL(push){
       const u=new URL(location.href);
       if(u.hash.startsWith('#series-'))u.hash='';
-      if(view==='time')u.searchParams.set('view','time');
+      if(view==='series')u.searchParams.set('view','series');
       else u.searchParams.delete('view');
       if(topic==='all')u.searchParams.delete('topic');
       else u.searchParams.set('topic',topic);
@@ -125,7 +113,9 @@
     }
     function restore(){
       const opts=new URLSearchParams(location.search);
-      arrange(opts.get('view')==='time'?'time':'series');
+      // Keep links from article headers working, including the original #series-* URLs.
+      const linkedSeries=series.some(section=>location.hash==='#'+section.id);
+      arrange(linkedSeries||opts.get('view')==='series'?'series':'time');
       const tag=opts.get('topic');
       topic=links.some(a=>a.dataset.topic===tag)?tag:'all';
       input.value=opts.get('q')||'';
@@ -147,6 +137,7 @@
     $('#empty button').addEventListener('click',()=>{input.value='';updateURL(false);filter();input.focus()});
     window.addEventListener('pageshow',restore);
     window.addEventListener('popstate',restore);
+    window.addEventListener('hashchange',restore);
     restore();
     query.hidden=filters.hidden=$('.view-switch').hidden=false;
     input.addEventListener('focus',loadPassages);
