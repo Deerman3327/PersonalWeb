@@ -1,0 +1,101 @@
+/* Project headings follow the width of the notebook sketches. */
+#work .project-pairs{display:grid;grid-template-columns:1fr 1fr;gap:5.4%;padding:1.6em 0 0}
+#work .pursuits{display:flex;flex-direction:column;padding:0;gap:1.65em}
+#work .pursuits article{gap:3.5%;grid-template-columns:19% 1fr}
+#work .pursuits h4{font:700 clamp(19px,1.63vw,23px)/1.45 var(--book);margin-bottom:.28em}
+#work .pursuits h4[lang=en]{font:700 1.36em/1.32 var(--display)}
+#work .project-part{display:flex;align-items:baseline;gap:.58em;margin:0 0 1.17em;color:var(--blue);font:700 17px/1.5 var(--book)}
+#work .project-part i{font:italic 16px/1.2 Georgia,serif;color:var(--soft)}
+#work .project-part::after{content:'';border-top:1px dashed #8487896e;align-self:center;flex:1}
+#work .project-part .to-hall{order:1;font-weight:400;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+#games,#personal-projects,#work-projects{scroll-margin-top:25px}
+#games{margin-top:1.8em}
+#games .project-part{margin-bottom:.9em}
+#games .project-part i {font-variant-numeric:lining-nums}
+#games .to-hall svg{width:1em;height:1em}
+.small-shelf,.games-list{display:grid;list-style:none}
+.small-shelf{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45%}
+.small-shelf img,.boxart img{width:100%;height:auto;aspect-ratio:29/18;display:block;object-fit:cover}
+.small-shelf img{border-radius:3px}
+.small-shelf a{display:block;text-align:center;font:700 clamp(15px,1.25vw,18px)/1.5 var(--book)}
+.small-shelf span{display:block;margin-top:.53em}
+.small-shelf a img{transition:transform .24s var(--ease),box-shadow .24s}
+@media(hover:hover){
+ .small-shelf a:hover img{transform:translateY(-4px) rotate(-2deg);box-shadow:0 5px 12px #271e2b26}
+ .small-shelf a:hover,.game-tile:hover h2,.copy-game:hover,.to-hall:hover,.game-home:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.26em}
+}
+@media(max-width:1000px){
+ #work .project-pairs{gap:4%}
+ #work .pursuits article{grid-template-columns:17% 1fr}
+ .small-shelf{gap:1.2%}
+}
+@media(max-width:760px){
+ #work .project-pairs{grid-template-columns:1fr;gap:1.3em;padding-top:1.18em}
+ #work .pursuits{gap:1.05em}
+ #work .pursuits article{grid-template-columns:18% 1fr;gap:4%}
+ #work .project-part,#games .project-part{font-size:16px;margin-bottom:.76em}
+ #work .project-part .to-hall{font-size:15px;min-height:34px}
+ #work .project-part i{font-size:15px}
+ #games{margin-top:1.2em}
+ .small-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:1em 3.3%}
+ .small-shelf a{font-size:clamp(14px,3.9vw,17px)}
+ .small-shelf span{margin-top:.4em}
+}
+/* Game room */
+.welcome.arcade{--page:min(1056px,100% - 2 * var(--g))}
+.arcade .topline{border-color:#24273760}
+.arcade .topline a:hover{color:var(--blue)}
+.arcade .topline nav{gap:clamp(20px,4.2vw,42px)}
+.arcade-head{display:flex;justify-content:space-between;gap:1.3em;align-items:center;padding:clamp(30px,3.2vw,44px) 0 30px}
+.arcade-head h1{display:flex;gap:.3em;align-items:center;font:700 clamp(33px,3.8vw,48px)/1.3 var(--book);letter-spacing:-.04em}
+.arcade-head h1 svg{width:1.4em;height:auto;transform:rotate(-10deg);color:var(--blue)}
+.arcade-head p{line-height:1.6;margin-top:10px;font-size:17px}
+.shuffle{border:1px solid var(--blue);padding:.52em 1em;display:flex;align-items:center;gap:.55em;line-height:1.4;border-radius:99px;white-space:nowrap;color:var(--blue);font:700 16px/1.5 var(--book)}
+.shuffle svg{width:20px;height:20px;transform:rotate(-15deg)}
+.shuffle:hover{background:#e5ebf8}
+.games-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 3%}
+.games-list li{position:relative;min-width:0}
+.game-tile{display:block}
+.boxart{position:relative;display:block;border-radius:5px;overflow:hidden;background:#dfdcdf;isolation:isolate}
+.boxart img{transition:transform .35s var(--ease)}
+.boxart .play{position:absolute;right:12px;bottom:12px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;width:35px;height:35px;box-shadow:0 1px 6px #18224e42;transition:transform .2s}
+.play svg{width:16px;height:16px}
+@media(hover:hover){
+ .game-tile:hover img{transform:scale(1.055)}
+ .game-tile:hover .play{transform:scale(1.08)}
+}
+.game-tile h2{margin:.56em 32px .12em 0;font:700 clamp(20px,1.7vw,24px)/1.5 var(--book);letter-spacing:-.015em}
+.game-tile p{font-size:16px;color:#46464b;line-height:1.65;text-wrap:pretty}
+.copy-game{position:absolute;right:-6px;top:0;transform:translateY(-2px);width:38px;height:42px;display:grid;place-items:center;color:var(--blue)}
+.copy-game svg{width:20px;height:20px}
+.copy-area{position:relative;height:0;display:block;overflow:visible}
+.room-footer{border-top:1px solid var(--line);margin:2.35em auto 0;padding:1.1em 0 2.5em;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.room-footer a{color:var(--blue)}
+.room-footer span{font:italic 16px/1.3 Georgia,serif;color:var(--soft)}
+#feedback input{font:14px/1.6 sans-serif;max-width:65vw}
+@media(max-width:900px){.games-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .arcade-head{position:relative;display:block;padding:26px 0 23px}
+ .arcade-head h1{font-size:clamp(26px,7.6vw,36px)}
+ .arcade-head h1 svg{width:1.25em}
+ .arcade-head p{font-size:16px;max-width:27em}
+ .shuffle{position:absolute;top:25px;right:0;font-size:14px;gap:.4em;padding:.45em .75em}
+ .shuffle svg{width:17px;height:17px}
+ .games-list{gap:23px 4.4%}
+ .boxart .play{width:28px;height:28px;right:8px;bottom:8px}
+ .play svg{width:13px;height:13px}
+ .game-tile h2{font-size:clamp(17px,4.5vw,20px);margin:.58em 25px .1em 0}
+ .copy-game{width:35px;height:38px;right:-7px}
+ .copy-game svg{width:17px;height:17px}
+ .game-tile p{font-size:15px;line-height:1.56}
+ .room-footer{font-size:15px}
+}
+@media(max-width:360px){
+ .shuffle{padding:.46em .7em}
+ .arcade-head h1 svg{display:none}
+ .games-list{column-gap:12px}
+ .game-tile h2{font-size:16px}
+}
+.games-list li{container-type:inline-size}
+.games-list .copy-game{top:calc(62.069cqw + 8px)}
+@media(max-width:760px){.games-list .copy-game{top:calc(62.069cqw + 5px)}}
