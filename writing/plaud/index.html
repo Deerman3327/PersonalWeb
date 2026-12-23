@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>产品手记 02｜手机明明可以录音，为什么还有人买录音笔？ — deerman</title>
+<meta name="author" content="李志铭">
+<meta name="description" content="我曾经觉得，把手机录音、转写和总结整合到一个 App 里就够了。在 Plaud 做了十余场用户深访之后，我对这件事有了不同的看法。">
+<meta name="theme-color" content="#fcfaf5">
+<link rel="canonical" href="https://personalweb-swart-kappa.vercel.app/writing/plaud/">
+<meta property="og:url" content="https://personalweb-swart-kappa.vercel.app/writing/plaud/">
+<meta property="og:title" content="产品手记 02｜手机明明可以录音，为什么还有人买录音笔？ — deerman">
+<meta property="og:type" content="article">
+<meta property="og:description" content="我曾经觉得，把手机录音、转写和总结整合到一个 App 里就够了。在 Plaud 做了十余场用户深访之后，我对这件事有了不同的看法。">
+<meta property="og:image" content="https://personalweb-swart-kappa.vercel.app/writing/plaud/plaud-note-case.jpg">
+<meta property="article:published_time" content="2026-12-23">
+<link rel="alternate" type="application/rss+xml" title="deerman · 随笔" href="/writing/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/art/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/reading.css">
+<script src="/reading.js" defer></script>
+<meta property="article:section" content="产品">
+<style>
+.prose sup{scroll-margin-top:6em;white-space:nowrap;letter-spacing:0;margin-left:.12em;font-variant-numeric:tabular-nums}
+.prose sup a[href],.prose .sources a.backref[href]{text-decoration:none}
+.prose .sources{margin-top:3.8em;font-size:.84em;line-height:1.76;color:var(--soft);border-top:1px solid var(--line)}
+.sources h3{color:var(--ink);margin-top:1.45em}
+.sources li{padding:.2em .1em;scroll-margin-block:4em}
+.sources li:target,.prose sup:target{background:#dce7ff}
+.sources .backref{white-space:nowrap;padding:.25em}
+@media(max-width:620px){.prose .sources{font-size:15px}
+}
+figure{margin:2em auto 1.85em}
+.prose figure>a.plate{width:min(100%,465px);margin:0 auto}
+.prose figure img{width:100%;height:auto}
+.prose figcaption{font-size:.8em;color:var(--soft);text-align:center;line-height:1.7;margin:.86em auto 0}
+.prose .comparison{max-width:645px}
+.prose .comparison table{min-width:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.prose .comparison :is(th,td){min-width:0;padding:.78em .3em;text-align:center;line-height:1.5}
+.prose .comparison tbody th{background:none;font-weight:400}
+.prose .comparison :is(th,td):first-child{text-align:left;width:36%}
+.prose .comparison :is(th,td):last-child{width:36%}
+.prose .comparison tr:last-child td{font-weight:700}
+@media(max-width:500px){.prose .comparison table{font-size:14px}.prose figcaption{font-size:14px}.prose figure{margin-block:1.6em}}
+@font-face{font-family:Reader;src:url(/writing/plaud/plaud-reader.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+533B,U+539A,U+5608,U+5750,U+5939,U+5BA3,U+5BA4,U+5CF0,U+5E2D,U+6234,U+62B9,U+62DC,U+6B47,U+6BEB,U+731C,U+7597,U+78C1,U+7A0D,U+7C73,U+8B6C,U+8D60,U+9635,U+96C5,U+9887,U+9AA4}
+@font-face{font-family:Reader;src:url(/writing/plaud/plaud-reader-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+4ECA,U+51E0,U+5269,U+5957,U+5BA1,U+5E0C,U+5E72,U+5F85,U+613F,U+62E5,U+652F,U+66FF,U+6D4B,U+753B,U+767E,U+7EAA,U+7EC6,U+82B1,U+8BEF,U+8DDF,U+9519,U+97F3,U+989D,U+9A8C}
+</style>
+</head>
+<body id="top" class="post">
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast"><a class="brand" href="/" aria-label="deerman · 首页">deerman</a>
+<nav class="trail"><a href="/writing/"><svg class="i left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>全部随笔</a><a href="/#about">关于我</a></nav></header>
+<div class="progress" aria-hidden="true"></div>
+<main id="content" class="folio"><div class="headline">
+<div class="eyebrow"><a class="to-series" href="/writing/#series-product"><i class="issue"><b>产品手记 </b>02</i></a><i aria-hidden="true">·</i><time datetime="2026-12-23">2026.12.23</time></div>
+<h1>手机明明可以录音，<wbr>为什么还有人买录音笔？</h1>
+<div class="dateline"><a href="/#about">李志铭</a><span>12 分钟</span><span class="topics"><a href="/writing/?topic=product">产品</a><i aria-hidden="true"> · </i><a href="/writing/?topic=ai">AI</a></span></div></div>
+<div class="spread"><aside class="outline" aria-label="目录"><details><summary>目录</summary><a href="#part-1">01｜手机还要干很多别的事情</a><a href="#part-2">02｜专业录音笔的收音一定更好吗？</a><a href="#part-3">03｜我喜欢的几个产品设计</a><a href="#part-4">04｜买了录音笔之后</a></details><div class="rail"><b>目录</b><a href="#part-1">01｜手机还要干很多别的事情</a><a href="#part-2">02｜专业录音笔的收音一定更好吗？</a><a href="#part-3">03｜我喜欢的几个产品设计</a><a href="#part-4">04｜买了录音笔之后</a><a class="return" href="#top">回到顶部 <svg class="i up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></aside><article class="prose">
+<p>2024 年寒假，我加入了一家名叫 Plaud AI 的创业公司，参与 AI 录音笔的消费者研究和整合营销工作。</p>
+<p>坦白说，在加入这家公司之前，我并不看好 AI 录音笔这个产品。</p>
+<p>彼时 ChatGPT 已经问世一年多了，我自己也是一个 AI 转录工具的重度用户。2023 年暑假在耶鲁大学上法律课的时候，为了听懂一位操着浓重德语口音的教授讲课，我曾经尝试用 Otter 进行实时录音和转写，再将转写出来的内容分段交给 ChatGPT 总结，最后整理成课堂笔记。</p>
+<p>所以我非常理解消费者对于 AI 录音、转写和总结的需求。事实上，当时我自己就很希望有一款软件能够把上述几个步骤整合起来。</p>
+<p>但我始终有一个疑问。</p>
+<p><strong>既然手机已经具备了录音能力，剩下的工作又都可以通过软件完成，为什么消费者还愿意额外花费一百多美金，购买一款独立的录音设备？</strong></p>
+<p>带着这个疑问，我加入了 Plaud AI，参与了一项覆盖六个国家、万级样本的消费者调研，以及十余场用户深度访谈。</p>
+<p>这段经历在很大程度上改变了我对这款产品的看法。</p>
+
+<h2 id="part-1">01｜手机可以录音，但手机还要干很多别的事情</h2>
+<p>回过头来看，我当时对 AI 录音笔的判断，很大程度上受到了自己作为一个学生的使用习惯的影响。</p>
+<p>在耶鲁上课的时候，我提前几个月就知道自己每周几、几点钟、在哪间教室需要录音。上课之前，我有充足的时间打开电脑和手机，进入相应的软件。上课期间，手机也可以安安静静地躺在桌面上，直到教授宣布下课。</p>
+<p>即便整个过程中需要多操作几个步骤，对我而言也无伤大雅。</p>
+<p>但对于另外一些职业的人而言，录音的场景和我有很大的区别。</p>
+<p>譬如一位经常参加行业论坛的企业高管，他可能提前一个月就拿到了论坛的议程，却未必知道自己会在茶歇期间遇到哪位创业者，又会聊到什么有意思的话题。</p>
+<p>一位经常外出拜访客户的 Sales，在与客户交流的过程中，还需要频繁使用手机翻阅资料、展示产品、查询报价，甚至接听其他客户的电话。</p>
+<p>在这些场景下，独立录音设备的优势就逐渐体现出来了。</p>
+<p>Plaud 的第一代产品 Plaud Note，只有一张信用卡大小，厚度不到 3 毫米。随产品附赠的还有一个类似于苹果 MagSafe 卡包的磁吸保护套。把录音笔插进套子里，整个保护套就可以吸附在手机背面。对于不支持磁吸的手机，Plaud 还提供了一个可以粘贴在手机背面的磁吸环。<sup id="cite-1"><a href="#ref-1" aria-label="查看来源 1" title="Plaud · 如何将 Plaud Note 吸附在手机背面">[1]</a></sup></p>
+<figure><a class="plate" href="/writing/plaud/plaud-note-case.jpg" aria-label="放大查看初代 Plaud Note 和磁吸保护套"><img src="/writing/plaud/plaud-note-case.jpg" width="900" height="900" alt="初代 Plaud Note 插在吸附于手机背面的黑色保护套里，顶部露出录音键" decoding="async"></a><figcaption>初代 Plaud Note 和磁吸保护套。图片来自 <a href="https://www.plaud.ai/blogs/articles/how-to-use-plaud-note" target="_blank" rel="noopener noreferrer">Plaud 官网</a>。</figcaption></figure>
+<p>平时出门，录音笔就像一个手机配件一样，跟着手机一起被装进口袋。到了会议室，随手把它连同保护套从手机背面取下来，放在会议桌上，按下按键就能独立录音。会议结束之后，再把它吸回去。<sup id="cite-2"><a href="#ref-2" aria-label="查看来源 2" title="Plaud · 初代录音笔的现场录音和通话录音模式">[2]</a></sup></p>
+<p>如果今天让我重新评价 Plaud 第一代产品的工业设计，我可能会给这个看起来没什么技术含量的磁吸保护套投上一票。</p>
+<p>手机在过去十几年里取代了相当多的消费电子产品，其中一个巨大的优势就是，人们几乎每天都会携带它出门。即便一款独立设备在某项功能上做得比手机更好，我也未必愿意每天多带一件东西。</p>
+<p>对于录音笔而言，这个问题尤其有意思。如果我今天出门的目的就是参加一场重要访谈，我大概率会记得带上录音笔。但如果只是约了一个朋友吃饭，席间偶然聊到了一个非常有意思的创业想法，恐怕很少有人会为此提前准备一支录音笔。</p>
+<p>而这些临时发生的、无法提前预知的交流，恰好又是随身录音设备最有价值的使用场景之一。</p>
+<p><strong>出门的时候，我希望录音笔跟手机待在一起。真正需要录音的时候，我又希望两者可以分开。</strong></p>
+<p>拿我自己当年用 Otter 的经历来说，长时间录音会使手机发热、耗电，来电也会打断录音。把录音这件事交给桌上的设备，我就可以放心地用手机做别的事情。</p>
+<p>还有一个稍微微妙一些的体验，是录音设备在交流过程中的存在感。即便双方已经事先同意录音，聊到一半，我频繁拿起手机、低头操作屏幕，对方其实很难判断我是在认真记录他说的话，还是在回复微信。</p>
+<p>一张信用卡大小的录音笔放在桌面上，过一会儿，两个人可能就忘了它的存在。</p>
+
+<h2 id="part-2">02｜一支专业的录音笔，收音效果一定比手机好吗？</h2>
+<p>最早接触 Plaud 的时候，我有一个很自然的假设。既然是一款专门为录音设计的硬件，它的收音效果应该比手机好不少。</p>
+<p>最近为了写这篇文章，我去翻了一下 Plaud 公布的测试结果，发现这件事情比我想象中有意思。</p>
+<p>2025 年推出的 Plaud Note Pro 配备了四颗 MEMS 麦克风，可以通过波束成形（Beamforming）技术，增强来自说话人所在方向的声音。<sup id="cite-3"><a href="#ref-3" aria-label="查看来源 3" title="Plaud · Note Pro 的麦克风阵列与定向收音">[3]</a></sup></p>
+<p>在 Plaud 自己公布的一项对比实验中，iPhone 录制的音频在人耳主观听感上的得分更高。但在模拟近距离、嘈杂环境的测试中，Note Pro 的语音转写错误率反而更低。<sup id="cite-4"><a href="#ref-4" aria-label="查看来源 4" title="Plaud · The Trade-Off Between Sounding Good and Transcribing Accurately（2026 年 12 月 11 日）">[4]</a></sup></p>
+<figure class="comparison">
+<table aria-label="Plaud Note Pro 与 iPhone 在 Plaud 内部实验中的比较"><thead><tr><th scope="col">测试项目</th><th scope="col">iPhone</th><th scope="col">Plaud Note Pro</th></tr></thead><tbody><tr><th scope="row">录音主观听感</th><td>较好</td><td>相对较弱</td></tr><tr><th scope="row">转写错误率</th><td>30.3%</td><td>23.4%</td></tr></tbody></table>
+<figcaption>数据来自 Plaud 于 2026 年 12 月公布的内部实验，仅代表该测试条件下的表现。</figcaption>
+</figure>
+<p>这里面有一个我此前没有考虑过的技术细节。</p>
+<p>一段录音最终可能有两个听众，一个是人，一个是 AI。</p>
+<p>为了让人听起来更加舒服，录音设备通常会对音频进行降噪处理。但过度的降噪也有可能抹去一些语音识别模型用来区分相似发音的声学细节。</p>
+<p>Plaud 的做法是将采集到的音频分成两路处理。一路用于用户回听，重点改善听感、降低背景噪声。另一路用于 AI 转写，重点增强目标方向的人声，尽可能保留语音识别所需要的信息。</p>
+<p>当然，仅凭这组厂商自测数据，还很难说哪一款设备的收音效果更好。不过，对我这样一个习惯于直接看文字稿的人来说，除了戴上耳机听一听，我可能还得翻开逐字稿，看看它究竟听错了哪些词。</p>
+
+<h2 id="part-3">03｜我很喜欢 Plaud 的几个产品设计</h2>
+<h3 id="highlight">一颗可以给 AI 画重点的按键</h3>
+<p>Plaud Note Pro 上有一个叫作 Press to Highlight 的功能。录音过程中，用户可以短按一下物理按键，为当前的录音片段打上时间戳，让 AI 在后续整理时重点关注这部分内容。<sup id="cite-5"><a href="#ref-5" aria-label="查看来源 5" title="Plaud · 录音过程中如何标记重点">[5]</a></sup></p>
+<figure><a class="plate" href="/writing/plaud/plaud-note-pro.jpg" aria-label="放大查看 Plaud Note Pro 的按键"><img src="/writing/plaud/plaud-note-pro.jpg" width="1024" height="1024" alt="放在桌上的 Plaud Note Pro，手指正在按下机身顶部的按键" loading="lazy" decoding="async"></a><figcaption>Plaud Note Pro 的实体按键。图片来自 <a href="https://www.plaud.ai/blogs/articles/how-to-use-plaud-note-pro" target="_blank" rel="noopener noreferrer">Plaud 官网</a>。</figcaption></figure>
+<p>做过消费者访谈的朋友可能会有类似的感受。一场长达一个小时的访谈中，最有价值的信息，有时候就藏在消费者不经意间说出的某一句话里。</p>
+<p>这句话之所以对我有价值，可能是因为它恰好验证了我此前的某个猜想，或者推翻了团队过去一直以来的判断。这些背景信息，大模型未必知道。</p>
+<p>而我只需要按一下按键，就可以告诉它，这句话对我很重要。</p>
+<h3 id="templates">我至今也没有给自己做一套会议纪要的 Skill</h3>
+<p>Plaud 还有两项我个人认为很有价值的功能，专业术语库和会议纪要模板库。</p>
+<p>目前，Plaud 已经内置了涵盖医疗、法律、金融等领域的十余套专业术语库，并提供超过一万种总结模板。用户也可以自行补充所在行业的专业词汇，以及创建适合自己的总结模板。<sup id="cite-6"><a href="#ref-6" aria-label="查看来源 6" title="Plaud · 行业术语库、转写与总结模板">[6]</a></sup></p>
+<p>如果放在两三年前，我可能会觉得这些功能的技术门槛并不高。毕竟，自己整理一份专业词汇表，再针对不同类型的会议编写几套 Prompt，理论上也能实现相当一部分功能。</p>
+<p>但有一件事情颇有意思。</p>
+<p>写下这篇文章的时候，已经是 2026 年底了。作为一个相当重度的 AI 用户，我平时会给自己编写各种各样的 Skill，做行业研究、分析财报、制作 PPT，甚至连写这篇随笔都有一套专门的写作 Skill。</p>
+<p>然而，直到今天，我都没有给自己整理过一套能够针对不同会议类型生成会议纪要的 Skill。</p>
+<p>至于把工作中涉及的各种专业术语、产品代号、英文缩写整理成一份词汇表，就更不用说了。</p>
+<p>以我目前从事的手机 GTM 工作为例，一场普通的经营分析会中，可能会反复出现 SI、SO、DOS、ASP、AATP 等专业术语，中间还夹杂着不同产品的内部代号、渠道商的名字，以及来自各个国家的地名。</p>
+<p>这些词汇对于一个刚刚加入公司的新员工而言，都需要相当长一段时间去熟悉。指望一个通用语音识别模型在第一次听到它们时就能准确地转写出来，多少有些为难它了。</p>
+<p>而当我们解决了转写的问题，后面还有一件事情。</p>
+<p><strong>说实话，我觉得写好一份会议纪要，其实是一件相当考验审美的事情。</strong></p>
+<p>譬如一场消费者访谈，我希望尽可能保留消费者的原话。很多时候，一个消费者如何描述自己对一款产品的感受，比 AI 提炼出来的几个形容词更有研究价值。</p>
+<p>但如果是一场经营分析会，我又希望 AI 能够相当克制地使用文字。哪些指标出现了异常，业务负责人如何解释，会上形成了什么决策，还有哪些问题没有得到解决，这些信息能够清晰地呈现出来就足够了。</p>
+<p>如果是一场行业峰会，我可能更希望它按照演讲者的论证逻辑，保留有意思的案例、数据和观点，整理成一篇具有可读性的文章。</p>
+<p>同样是会议纪要，我对这三份材料的评价标准，甚至是相互矛盾的。</p>
+<p>通用大模型当然有能力完成这些工作。只不过，以我目前的使用体验来看，如果没有经过充分调试的提示词和参考范本，它的输出质量依然存在相当大的波动。</p>
+<p>而且，我们很容易低估把这些东西做好的工作量。</p>
+<p>一套好的会议纪要模板，需要有人理解这类会议的业务背景，知道哪些信息应该保留、哪些可以舍弃，设计合适的呈现方式，再拿着不同的会议录音反复测试和调整。专业术语库同样需要长期积累和维护。</p>
+<p>这些工作中的绝大部分，普通消费者既没有时间，也没有兴趣自己去做。</p>
+<p>我觉得这是 Plaud 在产品体验上做得相当领先的地方。</p>
+<p><strong>把活做细，把那些用户理论上有能力自己完成，却始终不愿意花时间去做的事情，替他们做掉。</strong></p>
+<p>过去我经常会用一个问题去质疑某款 AI 产品的商业价值。</p>
+<p>这个东西，我自己用 ChatGPT 能不能做出来？</p>
+<p>现在我会再多问自己一句。</p>
+<p>那为什么直到今天，我还没有做？</p>
+
+<h2 id="part-4">04｜买了录音笔之后，人会更喜欢录音吗？</h2>
+<p>最近重新回顾这段实习经历，我一直在思考一个问题。</p>
+<p>一个人购买 Plaud，是因为他原本就经常需要录音，还是因为他购买了 Plaud，才开始经常录音？</p>
+<p>我觉得两者都有。</p>
+<p>最早愿意花一百多美金购买这款产品的人，本身就有比较强的记录需求。但买回来之后，因为足够方便，很多以前不会去录的场景，他也开始录了。</p>
+<p>譬如一位销售人员，最初购买 Plaud 的目的可能是记录正式的客户会议。</p>
+<p>使用一段时间之后，他可能会逐渐养成一个习惯，每次拜访完客户，在回到车上的那几分钟里，顺手把自己对这次拜访的感受、对客户真实意图的判断，以及下一次沟通的思路口述下来。</p>
+<p>这些事情过去同样可以通过手机完成。但当一件事情足够方便的时候，人们确实会更乐意去做它。</p>
+<p>我自己在使用 AI 的过程中，也有非常类似的感受。</p>
+<p>几年前，如果我突然对某个商业现象产生了兴趣，可能会打开知乎、Google，搜索几篇相关文章。如果这个问题需要查阅大量的行业资料、财务数据，甚至需要自己写代码进行分析，那么大概率也就止步于好奇了。</p>
+<p>现在，我经常会因为生活中一个很小的观察，和 GPT 讨论上一个小时，顺着一个问题继续研究好几个相关的行业，偶尔还会动手做一个小应用，验证一下自己的想法。</p>
+<p>如果有人在 2022 年问我，你每个月有多少次行业研究的需求？</p>
+<p>我当时给出的答案，恐怕会远远低于今天实际发生的次数。</p>
+<p>回到 Plaud 这款产品。</p>
+<p>过去我们评价一款效率工具，习惯于计算它能够帮助用户节省多少时间。譬如原本需要花费一个小时整理的会议纪要，现在十分钟就可以完成，那么这款产品为用户节省了五十分钟。</p>
+<p>但除此之外，还有一部分价值很难通过这种方式衡量。</p>
+<p><strong>因为拥有了这款产品，用户开始做一些过去根本不会去做的事情。</strong></p>
+<p>对于 Plaud 而言，我想，这部分价值可能就藏在那些临时起意的录音里。</p>
+<p>一场原本就需要记录的客户会议，以及会议结束之后，独自坐在车里、花两分钟记录下来的那些思考。</p>
+<p>后者可能才是这支录音笔给他带来的、此前没有预想过的收获。</p>
+<section class="sources" aria-labelledby="source-heading"><h3 id="source-heading">参考资料</h3><ol>
+<li id="ref-1"><a target="_blank" rel="noopener noreferrer" href="https://support.plaud.ai/hc/en-us/articles/50837461512089-Attach-Plaud-Note-to-your-phone">Plaud · 如何将 Plaud Note 吸附在手机背面</a> <a class="backref" aria-label="返回正文第 1 处引用" href="#cite-1">↩</a></li>
+<li id="ref-2"><a target="_blank" rel="noopener noreferrer" href="https://support.plaud.ai/hc/en-us/articles/50826681209113-Start-recording">Plaud · 初代录音笔的现场录音和通话录音模式</a> <a class="backref" aria-label="返回正文第 2 处引用" href="#cite-2">↩</a></li>
+<li id="ref-3"><a target="_blank" rel="noopener noreferrer" href="https://www.plaud.ai/pages/plaud-note-pro">Plaud · Note Pro 的麦克风阵列与定向收音</a> <a class="backref" aria-label="返回正文第 3 处引用" href="#cite-3">↩</a></li>
+<li id="ref-4"><a target="_blank" rel="noopener noreferrer" href="https://www.plaud.ai/blogs/news/the-trade-off-between-sounding-good-and-transcribing-accurately">Plaud · The Trade-Off Between Sounding Good and Transcribing Accurately（2026 年 12 月 11 日）</a> <a class="backref" aria-label="返回正文第 4 处引用" href="#cite-4">↩</a></li>
+<li id="ref-5"><a target="_blank" rel="noopener noreferrer" href="https://support.plaud.ai/hc/en-us/articles/50947244050201-Start-recording">Plaud · 录音过程中如何标记重点</a> <a class="backref" aria-label="返回正文第 5 处引用" href="#cite-5">↩</a></li>
+<li id="ref-6"><a target="_blank" rel="noopener noreferrer" href="https://www.plaud.ai/products/plaud-note-ai-voice-recorder">Plaud · 行业术语库、转写与总结模板</a> <a class="backref" aria-label="返回正文第 6 处引用" href="#cite-6">↩</a></li>
+</ol></section>
+</article></div><div class="finish"><svg width="60" height="18" viewBox="0 0 60 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"><path d="M2 12Q19 1 26 6c4 4-5 7 5 7C39 13 53 3 58 5M4 12q15-9 21-6"/></svg></div>
+<div class="further"><a href="/writing/ai-companions/"><small>上一篇 · 产品手记 01</small><span lang="zh-CN">AI 陪伴型硬件的设计思路</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a class="text-link" href="/writing/"><svg class="i left" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> 全部随笔</a></div></main><dialog id="zoom" aria-label="查看大图"><div class="zoom-tools"><button class="enlarge" type="button">放大</button><button class="dismiss" type="button" aria-label="关闭大图" autofocus>关闭 ×</button></div><div class="canvas"></div></dialog><footer class="colophon"><a href="/">© 李志铭</a><a href="#top">回到顶部 <svg class="i up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></footer>
+</body></html>
