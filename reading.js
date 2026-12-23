@@ -13,7 +13,38 @@
     }
   });
   if (query) {
-    const input=$('input',query), entries=all('.entry'), years=all('.year');
+    const input=$('input',query), entries=all('.entry');
+    const catalog=$('.catalog'), series=all('.series'), views=all('[data-view]');
+    const bySeries=series.map(section=>[section,Array.from(section.querySelectorAll('.entry'))]);
+    let groups=series, view='series';
+    // Reuse the same links in both views so search and cross-topic filters agree.
+    function arrange(next){
+      if(view!==next){
+        if(next==='time'){
+          const byYear=new Map();
+          const newest=entries.slice().sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
+          for(const entry of newest){
+            const year=$('time',entry).dateTime.slice(0,4);
+            if(!byYear.has(year)){
+              const group=document.createElement('section');
+              group.className='year chronological';
+              const heading=document.createElement('h2');
+              heading.textContent=year;
+              group.append(heading,document.createElement('div'));
+              byYear.set(year,group);
+            }
+            byYear.get(year).lastElementChild.append(entry);
+          }
+          groups=Array.from(byYear.values());
+        }else{
+          for(const [section,items] of bySeries)section.lastElementChild.append(...items);
+          groups=series;
+        }
+        catalog.replaceChildren(...groups);
+        view=next;
+      }
+      for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===view));
+    }
     const filters=$('.filters'), links=all('[data-topic]');
     const fold=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
     const titles=entries.map(a=>fold(a.textContent+a.dataset.extra));
@@ -70,19 +101,22 @@
         if(!a.hidden && hit)preview(a,hit,q);
         if(!a.hidden)count++;
       });
-      for(const year of years) year.hidden=!$('.entry:not([hidden])',year);
+      for(const group of groups)group.hidden=!$('.entry:not([hidden])',group);
       for(const a of links){
         if (a.dataset.topic===topic) a.setAttribute('aria-current','true');
         else a.removeAttribute('aria-current');
       }
       if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-        for(const y of years)if(!y.hidden)y.animate?.([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
+        for(const y of groups)if(!y.hidden)y.animate?.([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
       }
       $('#tally').textContent='共 '+count+' 篇';
       $('#empty').hidden=count!==0||loading;
     }
     function updateURL(push){
       const u=new URL(location.href);
+      if(u.hash.startsWith('#series-'))u.hash='';
+      if(view==='time')u.searchParams.set('view','time');
+      else u.searchParams.delete('view');
       if(topic==='all')u.searchParams.delete('topic');
       else u.searchParams.set('topic',topic);
       if(input.value)u.searchParams.set('q',input.value);
@@ -91,11 +125,17 @@
     }
     function restore(){
       const opts=new URLSearchParams(location.search);
+      arrange(opts.get('view')==='time'?'time':'series');
       const tag=opts.get('topic');
       topic=links.some(a=>a.dataset.topic===tag)?tag:'all';
       input.value=opts.get('q')||'';
       filter();
     }
+    for(const button of views)button.addEventListener('click',()=>{
+      if(button.dataset.view===view)return;
+      arrange(button.dataset.view);
+      updateURL(true);filter(true);
+    });
     for(const a of links)a.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
       e.preventDefault();
@@ -108,7 +148,7 @@
     window.addEventListener('pageshow',restore);
     window.addEventListener('popstate',restore);
     restore();
-    query.hidden=filters.hidden=false;
+    query.hidden=filters.hidden=$('.view-switch').hidden=false;
     input.addEventListener('focus',loadPassages);
     if(location.hash==='#search')input.focus({preventScroll:true});
     input.addEventListener('keydown',e=>{
