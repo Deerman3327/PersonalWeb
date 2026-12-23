@@ -1,67 +1,93 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fcfaf5">
-<title>下班游戏厅 · deerman</title>
-<link rel="canonical" href="https://personalweb-swart-kappa.vercel.app/games/">
-<link rel="icon" href="/art/icon.svg" type="image/svg+xml">
-<meta name="description" content="六款下班后做着玩的小游戏。摸鱼、找猫、分点心，挑一款试试。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="下班游戏厅 · deerman">
-<meta property="og:description" content="六款下班后做着玩的小游戏。摸鱼、找猫、分点心，挑一款试试。">
-<meta property="og:url" content="https://personalweb-swart-kappa.vercel.app/games/">
-<meta property="og:image" content="https://personalweb-swart-kappa.vercel.app/games/cover/boss.webp">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/games/shelf.css">
-<script defer src="/games/shelf.js"></script></head>
-<body class="welcome arcade"><header class="topline">
-<a class="brand" href="/" aria-label="deerman 首页">deerman</a>
-<nav aria-label="主导航"><a href="/#work">项目</a><a href="/writing/">随笔</a><a href="/#about">关于我</a></nav>
-</header><main><div class="arcade-head">
-<div><h1><svg viewBox="0 0 82 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 40C7 16 12 7 25 9c12 3 20 4 31 1 17-5 19 15 21 30 2 12-5 15-12 9l-9-10-28-.5C20 48 3 66 5 40ZM42 11C42-1 52 7 53 2"/><path d="m18 22 5 .2.2-5 5 .1-.2 5 5 .1v5h-5l-.2 5h-5l.1-5-5-.2z"/><circle cx="55" cy="27" r="3.5"/><circle cx="63" cy="20" r="3.4"/><path d="m37 32 4-1m4 1 4-1M15 12C5 23 8 33 4 43"/></svg>下班游戏厅</h1><p>下班后做了几个小游戏。给你一局的时间，你想先试哪个？</p></div>
-<a href="/games/boss/" class="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.3" y="2.3" width="19.4" height="19.4" rx="4"/><path d="M7 7h.2m4.8 5h.2m4.8 5h.2" stroke-width="3.1" stroke-linecap="round"/></svg>随机玩一个</a></div>
-<ul class="games-list">
-  <li>
-    <a class="game-tile" href="/games/boss/" aria-label="玩《老板回头了》">
-      <span class="boxart"><img src="/games/cover/boss.webp" alt="" width="696" height="432" fetchpriority="high"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>老板回头了</h2><p>老板快回头了，切回表格！</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《老板回头了》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-  <li>
-    <a class="game-tile" href="/games/cats/" aria-label="玩《谁偷吃了》">
-      <span class="boxart"><img src="/games/cover/cats.webp" alt="" width="696" height="432" decoding="async"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>谁偷吃了</h2><p>盯住偷鱼的猫。它躲哪儿了？</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《谁偷吃了》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-  <li>
-    <a class="game-tile" href="/games/half/" aria-label="玩《一刀平分》">
-      <span class="boxart"><img src="/games/cover/half.webp" alt="" width="696" height="432" decoding="async"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>一刀平分</h2><p>两只小猫，一刀切出两个 50%。</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《一刀平分》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-  <li>
-    <a class="game-tile" href="/games/time/" aria-label="玩《消失的秒表》">
-      <span class="boxart"><img src="/games/cover/time.webp" alt="" width="696" height="432" decoding="async"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>消失的秒表</h2><p>数字消失后，试着停在 10.00 秒。</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《消失的秒表》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-  <li>
-    <a class="game-tile" href="/games/train/" aria-label="玩《地铁最后一个座位》">
-      <span class="boxart"><img src="/games/cover/train.webp" alt="" width="696" height="432" decoding="async"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>最后的座位</h2><p>下一站谁下车？站到他面前。</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《地铁最后一个座位》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-  <li>
-    <a class="game-tile" href="/games/life/" aria-label="玩《如果人生重来一次》">
-      <span class="boxart"><img src="/games/cover/life.webp" alt="" width="696" height="432" decoding="async"><span class="play"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5.1 2.3c-.7-.4-1.3.1-1.3.9v11.6c0 .9.8 1.3 1.5.9l10-5.9c.7-.4.6-1.3 0-1.7Z"/></svg></span></span>
-      <h2>人生重开</h2><p>从 18 岁重来，你还会接那通电话吗？</p>
-    </a>
-    <button type="button" class="copy-game" title="复制链接" aria-label="复制《如果人生重来一次》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.6 4.6 0 0 0 6.5.3l3.4-3.4a4.7 4.7 0 0 0-6.6-6.6l-2.2 2.2M14 10.2a4.6 4.6 0 0 0-6.5-.3l-3.4 3.4a4.7 4.7 0 0 0 6.6 6.6l2.2-2.2"/></svg></button>
-  </li>
-</ul>
-<footer class="room-footer"><a href="/#games">回到我的项目</a><span lang="en">Made after hours.</span></footer>
-</main><div id="feedback" role="status" aria-live="polite"></div></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fdfaf3">
+<title>下班游戏厅 · deerman</title><link rel="canonical" href="https://personalweb-swart-kappa.vercel.app/games/"><link rel="icon" href="/art/icon.svg" type="image/svg+xml"><meta name="description" content="八个小小的下班去处，找只猫打场球，或者擦开一扇窗。"><meta property="og:type" content="website"><meta property="og:title" content="下班游戏厅 · deerman"><meta property="og:description" content="八个小小的下班去处，找只猫打场球，或者擦开一扇窗。"><meta property="og:url" content="https://personalweb-swart-kappa.vercel.app/games/"><meta property="og:image" content="https://personalweb-swart-kappa.vercel.app/games/cover/boss.webp"><meta name="twitter:card" content="summary_large_image">
+<style>:root{--ink:#0e1a30;--paper:#fdfaf3;--accent:#ed6b1b;--soft:#524e49;--font:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-family:var(--font);background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box;margin:0}body{max-width:1490px;padding:0 clamp(20px,3.6vw,65px);margin:auto}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;border:0;background:none;padding:0}
+header,nav,.head,h1,.shuffle,.play,.copy-game,.brand{display:flex;align-items:center}header,.head{justify-content:space-between}
+header{min-height:62px;gap:12px;border-bottom:1px solid #91897d;padding:0 5px}nav{gap:clamp(25px,3vw,50px);font-size:clamp(16px,1.4vw,21px);font-weight:720}nav a{padding:12px 0}
+.brand{font:bold italic clamp(30px,3.2vw,47px)/1 Georgia,"Times New Roman",serif;color:#0b0e12;letter-spacing:-.04em;-webkit-text-stroke:.65px}
+.head{padding:clamp(23px,2.1vw,38px) 1.2% clamp(22px,2.2vw,36px);gap:10px}
+h1{font-size:clamp(46px,6.4vw,92px);font-weight:800;letter-spacing:.042em;line-height:1.24;-webkit-text-stroke:.014em;white-space:nowrap}
+h1 svg{width:2.38em;height:1.44em;margin-right:.24em;overflow:visible}
+h1 span{display:inline-block;transform:rotate(-3deg) translateY(.01em)}
+h1 span:nth-child(odd){transform:rotate(2.8deg) translateY(-.04em)}
+h1 span:last-child{position:relative}
+h1 span:last-child:after{content:'';position:absolute;top:0;right:-.26em;width:.32em;height:.33em;transform:rotate(12deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 18L13 5M20 24L33 12M23 34h10' fill='none' stroke='%23f6781c' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.shuffle{justify-content:center;border:clamp(2px,.2vw,3px) solid currentColor;gap:.45em;padding:.37em .8em;border-radius:.66em;font-size:clamp(18px,2vw,29px);font-weight:850;line-height:1.3}
+.shuffle svg{width:1.52em;height:1.52em}
+.games-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0 0 34px;gap:clamp(26px,2.9vw,43px) clamp(14px,1.28vw,20px)}
+.games-list li{position:relative;min-width:0;container-type:inline-size}
+.game-tile,.boxart,.boxart img{display:block;width:100%}
+.boxart{position:relative;aspect-ratio:549/339;overflow:hidden;border-radius:14px;background:#e1dec9}
+.boxart img{height:100%;object-fit:cover;transition:transform .35s}
+.play{position:absolute;right:4%;bottom:5%;width:clamp(32px,11cqw,45px);aspect-ratio:1;border-radius:50%;justify-content:center;background:#fffbee;box-shadow:0 2px 5px #12203d55}
+.play svg{width:52%;fill:currentColor;transform:translateX(6%)}
+.game-tile h2{letter-spacing:.015em;font-size:clamp(18px,8.2cqw,32px);line-height:1.36;font-weight:800;-webkit-text-stroke:.018em;margin:10px 30px 4px 4px}
+.game-tile p{text-wrap:balance;color:var(--soft);font-weight:480;font-size:clamp(15px,5.25cqw,19px);margin:4px;line-height:1.52}
+.copy-game{position:absolute;right:-4px;top:calc(61.75cqw + 7px + 5.8cqw);transform:translateY(-50%);justify-content:center;width:40px;height:40px}
+.copy-game svg{width:clamp(20px,6.8cqw,26px);height:auto}
+#feedback{position:fixed;bottom:6vh;background:var(--ink);color:#fffaf0;border-radius:32px;left:50%;font-size:16px;padding:13px 20px;max-width:96%;opacity:0;transform:translate(-50%,10px);transition:.15s;pointer-events:none;white-space:nowrap}
+#feedback.live{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover){.game-tile:hover img{transform:scale(1.05)}.game-tile:hover h2,nav a:hover,.copy-game:hover{color:#ae460b}.shuffle:hover,.game-tile:hover .play{color:white;background:var(--ink);border-color:var(--ink)}}
+@media(max-width:970px){.games-list{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:7.1vw}.head{padding-block:25px}}
+@media(max-width:640px){body{padding:0 14px}header{padding-inline:1px;min-height:53px}nav{gap:20px;font-size:15px}.brand{font-size:27px}.head{padding:22px 2px;gap:0}h1{font-size:6.83vw}.shuffle{font-size:14px;padding:.47em .6em;border-width:1.6px}.shuffle svg{width:1.2em;height:1.2em}
+.games-list{gap:22px 12px}.boxart{border-radius:10px}.game-tile h2{margin:7px 21px 3px 1px;font-size:clamp(15px,10.4cqw,22px)}.game-tile p{margin:1px;font-size:14px;line-height:1.45}
+.copy-game{width:33px;height:36px;right:-7px;top:calc(61.75cqw + 7px + 7cqw)}.copy-game svg{width:17px}.play{width:27px}.game-tile .play svg{width:14px}}
+@media(max-width:360px){nav{gap:12px}.brand{font-size:24px}.shuffle{font-size:13px;padding:.48em .56em}.head h1{font-size:6.45vw}.games-list{column-gap:10px}body{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><a href="/" class="brand">deerman</a><nav><a href="/#work">项目</a><a href="/writing/">随笔</a><a href="/#about">关于我</a></nav></header>
+<main><div class="head"><h1 aria-label="下班游戏厅"><svg viewBox="0 0 221 134" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-7 110 65)"><path d="M89 29Q112 40 141 28C178 11 190 50 192 85Q192 133 151 106Q130 91 114 90C73 83 66 130 40 111C25 100 37 62 53 41Q71 21 89 29Z"/><path d="M73 48v28M59 62h28"/><g stroke-width="13"><path d="M146 49h.1M146 76h.1M132 63h.1M161 63h.1"/></g></g><path d="m10 59 16 2M20 32l15 11M44 16l5 11M182 15l6-11m7 19 14-9m-8 24 12-1" stroke="#f67921" stroke-width="7.5"/></svg><span>下</span><span>班</span><span>游</span><span>戏</span><span>厅</span></h1><a href="/games/boss/" class="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M12 1.4 22 7v10l-10 5.7L2 17V7ZM2 7l10 5.6L22 7M12 12.6v10" stroke-width="1.6"/><path stroke-width="2" d="M10 6h.12M14 8h.12M6.8 14.4h.1M15 16.8h.1M18.7 12.6h.1M18.5 16.3h.1"/></svg>随机玩一个</a></div>
+<ul class="games-list"><li><a class="game-tile" href="/games/boss/"><span class="boxart"><img src="/games/cover/boss.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>老板回头了</h2><p>老板一转身，你能摸鱼几秒？</p></a><button type="button" title="复制《老板回头了》链接" class="copy-game" aria-label="复制《老板回头了》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/smash/"><span class="boxart"><img src="/games/cover/smash.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>一拍定胜负</h2><p>瞄准空当，给猫教练一记扣杀。</p></a><button type="button" title="复制《一拍定胜负》链接" class="copy-game" aria-label="复制《一拍定胜负》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/clean/"><span class="boxart"><img src="/games/cover/clean.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>擦亮一扇窗</h2><p>擦开雾气，看看谁在窗外。</p></a><button type="button" title="复制《擦亮一扇窗》链接" class="copy-game" aria-label="复制《擦亮一扇窗》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/cats/"><span class="boxart"><img src="/games/cover/cats.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>谁偷吃了</h2><p>别只盯着猫，鱼会换主人。</p></a><button type="button" title="复制《谁偷吃了》链接" class="copy-game" aria-label="复制《谁偷吃了》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/net/"><span class="boxart"><img src="/games/cover/net.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>一网打尽</h2><p>三次撒网，能捞几条金鱼？</p></a><button type="button" title="复制《一网打尽》链接" class="copy-game" aria-label="复制《一网打尽》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/gulp/"><span class="boxart"><img src="/games/cover/gulp.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>小鱼翻身记</h2><p>长大两次，回头吃掉追你的鲨鱼。</p></a><button type="button" title="复制《小鱼翻身记》链接" class="copy-game" aria-label="复制《小鱼翻身记》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/squish/"><span class="boxart"><img src="/games/cover/squish.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>捏捏合唱团</h2><p>拉长一个音，录一段团子合唱。</p></a><button type="button" title="复制《捏捏合唱团》链接" class="copy-game" aria-label="复制《捏捏合唱团》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li>
+<li><a class="game-tile" href="/games/half/"><span class="boxart"><img src="/games/cover/half.webp" alt="" width="549" height="339" decoding="async"><span class="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2Q4 .5 5.8 1.5l10.5 6.3q1.8 1.1 0 2.3L5.8 16.5Q4 17.5 4 16Z"/></svg></span></span><h2>一刀平分</h2><p>两只猫，一块蛋糕，怎么分才公平？</p></a><button type="button" title="复制《一刀平分》链接" class="copy-game" aria-label="复制《一刀平分》链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ><path d="M13 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-8M15 3h6v6m0-6L10 14"/></svg></button></li></ul>
+</main><div id="feedback" role="status"></div><script>(() => {
+  const games = [...document.querySelectorAll('.game-tile')];
+  const shuffle = document.querySelector('.shuffle');
+  const feedback = document.querySelector('#feedback');
+  let timer;
+  function show(text) {
+    clearTimeout(timer);
+    feedback.textContent = text;
+    feedback.classList.add('live');
+    timer = setTimeout(() => feedback.classList.remove('live'), 2100);
+  }
+  const draw = () => {
+    let last;
+    try { last = sessionStorage.getItem('deerman-game'); } catch {}
+    const pool = games.filter(a => a.pathname !== last);
+    const choice = pool[Math.floor(Math.random() * pool.length)] || games[0];
+    shuffle.href = choice.href;
+  };
+  draw();
+  window.addEventListener('pageshow', draw);
+  for (const a of [shuffle,...games]) a.addEventListener('click',() => {
+    try { sessionStorage.setItem('deerman-game', a.pathname); } catch {}
+  });
+  for (const btn of document.querySelectorAll('.copy-game')) {
+    btn.addEventListener('click', async () => {
+      const a = btn.closest('li').querySelector('.game-tile');
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(a.href);
+        copied = true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = a.href;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+        document.body.append(field);
+        field.focus();field.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();btn.focus({preventScroll:true});
+      }
+      if (copied) show('《'+a.querySelector('h2').textContent+'》链接已复制');
+      else window.prompt('长按复制游戏链接',a.href);
+    });
+  }
+})();
+</script></body></html>
