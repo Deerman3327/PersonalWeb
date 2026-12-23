@@ -1,6 +1,6 @@
 @font-face{font-family:Display;src:url(fonts/display.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:Song;src:url(fonts/song.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Song;src:url(fonts/song-bold.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Song;src:url(fonts/song.woff2?v=b46a1de6) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Song;src:url(fonts/song-bold.woff2?v=0156d8f3) format("woff2");font-style:normal;font-weight:700;font-display:swap}
 :root{
  --paper:#fcfaf5;--ink:#191914;--blue:#164bc2;--soft:#525560;--line:#24273747;
  --serif:Song,"Songti SC","Noto Serif CJK SC",SimSun,serif;--display:Display,Georgia,serif;
@@ -27,6 +27,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .brand::after{content:"";display:block;flex:none;width:.19em;height:.19em;margin-left:.06em;background:var(--blue);border-radius:50%;align-self:center;transform:translateY(.27em)}
 .text-link{display:inline-flex;align-items:center;gap:.36em;color:var(--blue);font-size:16px}
 .text-link .i{width:.87em;height:.87em}
+/* Use the same SC serif for Chinese and Latin across the homepage. */
+body#home{--book:var(--serif);font-family:var(--book);font-synthesis:style}
 body.welcome{--page:min(1110px,100% - var(--g) * 2);font-size:18px}
 .welcome>main,.topline,#connect{width:var(--page);margin:0 auto}
 .topline,.topline nav,.hello,.pager,.address,#connect,.section-head{display:flex;align-items:center}
@@ -50,7 +52,7 @@ body.welcome{--page:min(1110px,100% - var(--g) * 2);font-size:18px}
 .signature img{display:block;width:100%;height:auto}
 #intro p{max-width:24em;text-wrap:balance}
 #intro p+p{margin-top:.65em}
-#intro em{font-family:Georgia,serif;font-size:1.12em;font-style:italic}
+#intro em{font-family:inherit;font-size:1.12em;font-style:italic}
 .hello{margin:1.15em 0 0 -9px;gap:clamp(14px,1.32vw,24px)}
 .hello>*{display:grid;place-items:center;width:44px;height:44px;font-size:26px}
 .hello .i{stroke-width:1.45}
@@ -77,7 +79,7 @@ body.welcome{--page:min(1110px,100% - var(--g) * 2);font-size:18px}
 .reverse{transform:rotateY(180deg);justify-content:center;padding:5% 9%;background:repeating-linear-gradient(0deg,#fffdf8 0 1.95em,#bbc6ec 2em);font-size:clamp(16px,1.54vw,22px);line-height:2}
 .reverse b{color:var(--blue);font-size:.92em}
 .reverse i{align-self:flex-end;margin-right:3%;font-size:1.1em;color:var(--blue)}
-.pager{gap:.8em;justify-content:center;font:400 16px/1.2 Georgia,"Times New Roman",serif;margin-top:4%}
+.pager{gap:.8em;justify-content:center;font:400 16px/1.2 var(--book);margin-top:4%}
 .pager button{height:40px;width:44px;font-size:20px}
 .prev .i,.back .i{transform:rotate(180deg)}
 .slash{margin:0 .6em;color:var(--soft)}
@@ -91,7 +93,7 @@ body.welcome{--page:min(1110px,100% - var(--g) * 2);font-size:18px}
 .bio p+p{margin-top:.75em}
 .bio summary::-webkit-details-marker{display:none}
 .timeline{list-style:none;font-size:16px}
-.timeline i{font-family:Georgia,var(--serif);display:block;color:var(--blue)}
+.timeline i{font-family:inherit;display:block;color:var(--blue)}
 .timeline li+li{margin-top:.9em}
 #connect{border-top:1px solid var(--blue);padding:1.45em 0 2.4em;justify-content:space-between;gap:1em;font-size:16px}
 .address{gap:2.2em;color:var(--blue)}
@@ -173,7 +175,6 @@ html:has(dialog[open]){overflow:hidden}
 .folder{background-position:0 100%}
 .flask{background-position:100% 100%}
 .pursuits h3,.first-read h3{font:700 clamp(20px,1.63vw,23px)/1.45 var(--book);margin-bottom:.35em}
-.pursuits h3[lang=en]{font:700 clamp(23px,1.85vw,27px)/1.32 var(--display);letter-spacing:-.014em}
 .pursuits p,.bio p{font-size:clamp(16px,1.32vw,18px);line-height:1.85;text-wrap:pretty}
 .pursuits p a{color:var(--blue);text-decoration:underline;text-decoration-color:#1955c878;text-underline-offset:.24em;text-decoration-thickness:1px}
 .pursuits p a:hover{color:var(--ink);text-decoration-color:var(--ink)}
@@ -271,19 +272,20 @@ html:has(dialog[open]){overflow:hidden}
 #work .pursuits p+p{margin-top:.48em}
 #work .pursuits article>div{min-width:0}
 #work .pursuits h4{text-wrap:balance}
+#home .section-head>i,#home .essays .edition time{font-family:var(--book)}
+#work .pursuits p{font-weight:400}
 #work #games .games-caption{font-size:16px;margin:-.4em 0 1em}
 #games .small-shelf span{text-wrap:balance}
 @media(min-width:761px){
  #work .by-type .pursuits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75em 5.4%}
 }
-.legend .sports-caption{font:italic 600 clamp(19px,2vw,26px)/1 Georgia,serif;color:#113ab1;transform:rotate(-3deg)}
+.legend .sports-caption{font:italic 700 clamp(19px,2vw,26px)/1 var(--book);color:#113ab1;transform:rotate(-3deg)}
 .contact-note h2{font-size:1.25em}
-.contact-note i{font:italic .8em Georgia,serif;color:var(--blue);margin-left:.4em}
+.contact-note i{font:italic .8em var(--book);color:var(--blue);margin-left:.4em}
 .contact-note p{margin-top:.2em}
 @media(max-width:760px){
  #work .project-pairs.by-type{row-gap:1.35em}
  #work .by-type .pursuits{gap:1.35em}
- #work .by-type .pursuits h4[lang=en]{font-size:clamp(20px,5.3vw,23px)}
  #connect .address{column-gap:1.2em}
 }
 @media(min-width:761px) and (max-width:940px){

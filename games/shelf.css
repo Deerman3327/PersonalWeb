@@ -3,9 +3,8 @@
 #work .pursuits{display:flex;flex-direction:column;padding:0;gap:1.65em}
 #work .pursuits article{gap:3.5%;grid-template-columns:19% 1fr}
 #work .pursuits h4{font:700 clamp(19px,1.63vw,23px)/1.45 var(--book);margin-bottom:.28em}
-#work .pursuits h4[lang=en]{font:700 1.36em/1.32 var(--display)}
 #work .project-part{display:flex;align-items:baseline;gap:.58em;margin:0 0 1.17em;color:var(--blue);font:700 17px/1.5 var(--book)}
-#work .project-part i{font:italic 16px/1.2 Georgia,serif;color:var(--soft)}
+#work .project-part i{font:italic 400 16px/1.2 var(--book);color:var(--soft)}
 #work .project-part::after{content:'';border-top:1px dashed #8487896e;align-self:center;flex:1}
 #work .project-part .to-hall{order:1;font-weight:400;font-size:16px;display:inline-flex;align-items:center;gap:8px}
 #games,#personal-projects,#work-projects{scroll-margin-top:25px}
@@ -32,6 +31,7 @@
 @media(max-width:760px){
  #work .project-pairs{grid-template-columns:1fr;gap:1.3em;padding-top:1.18em}
  #work .pursuits{gap:1.05em}
+ #work .pursuits h4{font-size:clamp(17px,5.2vw,19px)}
  #work .pursuits article{grid-template-columns:18% 1fr;gap:4%}
  #work .project-part,#games .project-part{font-size:16px;margin-bottom:.76em}
  #work .project-part .to-hall{font-size:15px;min-height:34px}
