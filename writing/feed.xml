@@ -3,10 +3,10 @@
   <channel>
     <title>deerman · 随笔</title>
     <link>https://personalweb-swart-kappa.vercel.app/writing/</link>
-    <description>Nicholas Li 李志铭的随笔</description>
+    <description>李志铭的随笔</description>
     <language>zh-CN</language>
     <item>
-      <title>GPT-6.3 和 Skydive 的发布，对具身智能行业意味着什么？</title>
+      <title>EP.11｜GPT-6.3 和 Skydive 对具身智能行业意味着什么？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/skydive-robotics/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/skydive-robotics/</guid>
       <description>一款用来操作电脑的 AI，第一次尝试就操控机械臂把积木放进了纸箱。未来，机器人公司还需要自己训练大脑吗？</description>
@@ -14,7 +14,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>买入美光这一年，我有两次犹豫</title>
+      <title>EP.10｜买入美光这一年，我有两次犹豫</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/micron/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/micron/</guid>
       <description>200 多美元的时候，我犹豫要不要买。700 美元的时候，我犹豫要不要卖。</description>
@@ -22,7 +22,7 @@
       <category>投资</category>
     </item>
     <item>
-      <title>一台手机，为什么需要四种产品编码？</title>
+      <title>EP.09｜一台手机，为什么需要四种产品编码？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/phone-product-codes/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/phone-product-codes/</guid>
       <description>从 SKU、MPART、PPART、PSPART 聊聊手机行业的产品主数据与供应链管理</description>
@@ -31,7 +31,7 @@
       <category>GTM</category>
     </item>
     <item>
-      <title>企业如何评价一个人的价值。</title>
+      <title>EP.08｜企业如何评价一个人的价值？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/performance-management/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/performance-management/</guid>
       <description>关于 KPI、PBC、OKR的异同思考</description>
@@ -40,7 +40,7 @@
       <category>GTM</category>
     </item>
     <item>
-      <title>为什么 AI 和我聊天时很聪明，做起报告却很空洞？</title>
+      <title>EP.07｜为什么 AI 和我聊天时很聪明，做起报告却很空洞？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/ai-and-writing/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-and-writing/</guid>
       <description>我的思考没有消失，只是淹没在了另外900个字里。</description>
@@ -48,7 +48,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>AI Is Making Implementation Cheap</title>
+      <title>EP.06 | AI Is Making Implementation Cheap</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/implementation-is-cheap/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/implementation-is-cheap/</guid>
       <description>I have had a strange feeling recently.I used to think that being able to make things was a har…</description>
@@ -56,7 +56,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>AI 什么都会做了，我却更烦了</title>
+      <title>EP.06｜AI 什么都会做了，我却更烦了</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-and-creation/</guid>
       <description>在追赶和Fomo中间的反思</description>
@@ -64,7 +64,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>EP.5 | 我的投资初探：通往财富自由的学习笔记（一）</title>
+      <title>EP.05｜刚开始学投资时，我想弄明白的三个问题</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/investing-notes/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/investing-notes/</guid>
       <description>最近，随着即将步入职场，我开始认真思考如何规划自己的财务。几个月前，和好朋友鸭鸭聊起她的“十年财富自由”梦想，也让我有所触动，开始琢磨如何更好地开源节流，争取尽早实现财富积累，过上自由舒适…</description>
@@ -72,7 +72,7 @@
       <category>投资</category>
     </item>
     <item>
-      <title>EP.4 | AI实践与思考（三）：AI陪伴型硬件的设计思路</title>
+      <title>EP.04｜AI 陪伴型硬件的设计思路</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/ai-companions/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-companions/</guid>
       <description>“人类并不总是需要被帮助，有时只是需要被陪着。” ————记一次AGI大会上的圆桌对话：AI原生的硬件创业，正在面对哪些关键问题 📍记录自 AGI Playground 2025 · Da…</description>
@@ -81,7 +81,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>EP.3 | AI实践与思考（二）：编程世界中的乐高积木，我是如何使用低代码平台进行开发</title>
+      <title>EP.03｜我用 Dify 和 Coze 搭了哪些 AI 工具？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/low-code/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/low-code/</guid>
       <description>本文基于我在 MIS3012《LLMs in Business》课程中的实战项目，同时结合了我在 Plaud AI 的实习体验，讲述一个从用户痛点出发，用低代码平台 Dify 搭建出完整 …</description>
@@ -89,7 +89,7 @@
       <category>AI</category>
     </item>
     <item>
-      <title>EP. 2 | AI笔记（一）：从耶鲁课堂到YoYo助手，AI发展的瓶颈和未来在哪里</title>
+      <title>EP.02｜从耶鲁课堂到 YOYO 助手，AI 的瓶颈在哪里？</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/ai-in-practice/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/ai-in-practice/</guid>
       <description>大家好，我是德曼，欢迎来到我的毕业回顾系列第二篇（EP2）。 过去两三年，AI 的发展节奏非常快，从 GPT-3.5 到多模态大模型，从“会说话”到“能动手”，每一次模型升级都带来了应用方…</description>
@@ -98,7 +98,7 @@
       <category>产品</category>
     </item>
     <item>
-      <title>EP. 1 | 聊聊我的大学专业：供应链管理</title>
+      <title>EP.01｜聊聊我的大学专业：供应链管理</title>
       <link>https://personalweb-swart-kappa.vercel.app/writing/supply-chain/</link>
       <guid>https://personalweb-swart-kappa.vercel.app/writing/supply-chain/</guid>
       <description>大家好，我是德曼，欢迎来到我的毕业回顾系列第一篇（EP1）。 这篇文章我想系统地梳理一下我这四年来所学的本科专业——供应链管理。如果你对这个专业感到陌生，或正处于择业、选专业的阶段，或是已…</description>

@@ -3,18 +3,71 @@
   const $ = (selector,root=document) => root.querySelector(selector);
   const all = selector => Array.from(document.querySelectorAll(selector));
   const query = $('.query');
+  document.addEventListener('keydown',e=>{
+    if (e.defaultPrevented || e.altKey || e.isComposing || document.querySelector('dialog[open]'))return;
+    if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k') ||
+       (e.key==='/' && !e.target.matches('input,textarea,[contenteditable]'))){
+      e.preventDefault();
+      if(query){const field=$('input',query);field.focus();field.select()}
+      else location.assign('/writing/#search');
+    }
+  });
   if (query) {
     const input=$('input',query), entries=all('.entry'), years=all('.year');
     const filters=$('.filters'), links=all('[data-topic]');
     const fold=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
     const titles=entries.map(a=>fold(a.textContent+a.dataset.extra));
     const cats=entries.map(a=>a.dataset.tags.split(' '));
-    let topic='all';
+    let topic='all', passages=null, loading=false;
+    const paths=entries.map(a=>a.pathname);
+    // Full text is lazy-loaded only after visitors start using the search field.
+    async function loadPassages(){
+      if(loading || passages)return;
+      loading=true;
+      try{
+        const response=await fetch('/writing/words.json');
+        if(!response.ok)throw new Error('Missing search index');
+        const raw=await response.json();
+        passages=paths.map(path=>(raw[path]||[]).map(([id,text])=>({id,text,normal:fold(text)})));
+      }catch{
+        input.placeholder='搜索标题或主题';
+        input.setAttribute('aria-label',input.placeholder);
+        passages=entries.map(()=>[]);
+      }finally{
+        loading=false;
+        if(input.value)filter();
+      }
+    }
+    function preview(a,hit,q){
+      const line=document.createElement('span');
+      line.className='matched';
+      const pos=hit.normal.indexOf(q);
+      const chars=Array.from(hit.text);
+      let left=0,right=0,len=0;
+      for(let i=0;i<chars.length;i++){
+        len+=fold(chars[i]).length;
+        if(len<=pos)left=i+1;
+        right=i+1;
+        if(len>=pos+q.length)break;
+      }
+      const start=Math.max(0,left-16),end=Math.min(chars.length,right+25);
+      const mark=document.createElement('mark');
+      mark.textContent=chars.slice(left,right).join('');
+      line.append((start?'…':'')+chars.slice(start,left).join(''),mark,
+        chars.slice(right,end).join('')+(end<chars.length?'…':''));
+      a.append(line);
+    }
     function filter(animate=false){
       const q=fold(input.value);
       let count=0;
+      if(q && !passages) loadPassages();
       entries.forEach((a,i)=>{
-        a.hidden=!(topic==='all'||cats[i].includes(topic))||!titles[i].includes(q);
+        const inTitle=titles[i].includes(q);
+        const hit=!inTitle && passages?.[i].find(p=>p.normal.includes(q));
+        a.hidden=!(topic==='all'||cats[i].includes(topic))||(!inTitle&&!hit);
+        a.href=paths[i]+(hit?.id?'#'+hit.id:'');
+        $('.matched',a)?.remove();
+        if(!a.hidden && hit)preview(a,hit,q);
         if(!a.hidden)count++;
       });
       for(const year of years) year.hidden=!$('.entry:not([hidden])',year);
@@ -26,7 +79,7 @@
         for(const y of years)if(!y.hidden)y.animate?.([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
       }
       $('#tally').textContent='共 '+count+' 篇';
-      $('#empty').hidden=count!==0;
+      $('#empty').hidden=count!==0||loading;
     }
     function updateURL(push){
       const u=new URL(location.href);
@@ -56,6 +109,13 @@
     window.addEventListener('popstate',restore);
     restore();
     query.hidden=filters.hidden=false;
+    input.addEventListener('focus',loadPassages);
+    if(location.hash==='#search')input.focus({preventScroll:true});
+    input.addEventListener('keydown',e=>{
+      if(e.key!=='Enter'||e.isComposing)return;
+      const matches=entries.filter(a=>!a.hidden);
+      if(matches.length===1)matches[0].click();
+    });
     return;
   }
   const prose=$('.prose'), progress=$('.progress');
