@@ -65,6 +65,12 @@ function advance(now){
  if(['boss','net','half','cats'].includes(id))game.step(ms/1000);
  else{let delta=Math.min(.4,ms/1000);while(delta>1e-9&&!finished){const dt=Math.min(1/120,delta);game.step(dt);delta-=dt}}
 }
+// Judge a queued release or swing at input time, never rewinding a rendered frame.
+function advanceInput(e){
+ const now=performance.now(),stamp=e.timeStamp;
+ const timed=id==='boss'||id==='smash';
+ advance(timed&&Number.isFinite(stamp)&&stamp>0&&stamp<=now?Math.max(last,stamp):now)
+}
 function go(){
  panel.hidden=true;board.replaceChildren();if(document.activeElement?.tagName==="BUTTON")document.activeElement.blur();last=performance.now();
  canvas.removeAttribute('aria-hidden');
@@ -191,23 +197,23 @@ $('pause').onclick=pause;$('rank').onclick=records;
 const xy=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*420/b.width,(e.clientY-b.top)*748/b.height]};
 canvas.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||pressed!==null||!panel.hidden||finished||!game)return;
- e.preventDefault();unlock();advance(performance.now());if(finished)return;
+ e.preventDefault();unlock();advanceInput(e);if(finished)return;
  pressed=e.pointerId;canvas.setPointerCapture(e.pointerId);game.down(...xy(e));if(!finished)draw()
 });
 canvas.addEventListener('pointermove',e=>{if(pressed===e.pointerId&&panel.hidden&&!finished){game.move?.(...xy(e))}});
 for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{
  if(e.pointerId!==pressed)return;
- pressed=null;advance(performance.now());if(!finished&&panel.hidden){game.up?.(...xy(e),ev!=='pointerup');draw()}
+ pressed=null;advanceInput(e);if(!finished&&panel.hidden){game.up?.(...xy(e),ev!=='pointerup');draw()}
 });
 canvas.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey||!game||e.repeat)return;
  if(e.key==='Escape'){pause();return}
  if(!panel.hidden||finished||!game.key||!/^( |Enter|Arrow(Left|Right|Up|Down)|[1-4abcdABCD])$/.test(e.key)||e.target.closest('button,a'))return;
- e.preventDefault();unlock();advance(performance.now());if(finished)return;
+ e.preventDefault();unlock();advanceInput(e);if(finished)return;
  kbd.add(e.key);game.key(e.key,true);if(!finished)draw()
 });
-document.addEventListener('keyup',e=>{if(kbd.delete(e.key)){advance(performance.now());if(!finished&&panel.hidden)game.key(e.key,false)}});
+document.addEventListener('keyup',e=>{if(kbd.delete(e.key)){advanceInput(e);if(!finished&&panel.hidden)game.key(e.key,false)}});
 function hide(){if(game&&panel.hidden&&playing&&!finished)pause()}
 window.addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else if(game&&panel.hidden)go()});window.addEventListener('resize',size);
 Promise.all(info.art.map(name=>new Promise((ok,no)=>{
