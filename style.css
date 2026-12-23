@@ -186,6 +186,7 @@ html:has(dialog[open]){overflow:hidden}
 .first-read{position:relative;transform:rotate(1.75deg);padding:1.9em 1.8em 1.5em;color:var(--ink);margin-top:-1.65em;background-color:#eff4fd;background-image:repeating-linear-gradient(0deg,#4768b310 0px,#4768b310 1px,transparent 1px,transparent 22px),repeating-linear-gradient(90deg,#4768b310 0px,#4768b310 1px,transparent 1px,transparent 22px);box-shadow:0 1px 3px #34261b1e,0 7px 15px #4629060c;font-size:clamp(15px,1.26vw,17.5px)}
 .first-read .tape{top:-.65em;height:1.3em;width:26%;left:36%;transform:rotate(-5deg)}
 .first-read h3{font-size:1.15em;margin-bottom:.55em}
+.topic-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em}
 .first-read a{display:block;line-height:1.65;padding:.36em 0 .36em 1.38em;position:relative}
 .first-read a:before{content:'↗';position:absolute;left:0;font-family:Georgia,serif;color:var(--blue);transition:transform .2s}
 .first-read a:hover:before{transform:translate(2px,-2px)}
