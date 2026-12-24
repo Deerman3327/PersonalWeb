@@ -59,16 +59,16 @@ class Cats{
  constructor(fx=()=>{},rng=Math.random){this.fx=fx;this.rand=rng;this.plan(0)}
  pick(n){return Math.floor(this.rand()*n)}
  plan(round=this.round){
-  this.round=round;this.n=round<3?3:4;
+  const stage=this.stage||0;this.round=round;this.n=!stage&&round<3?3:4;
   this.start=this.pick(this.n);this.target=this.start;this.time=0;this.mode='ready';this.slow=false;
-  let hold=this.start;const duration=[800,670,625,570,495][round];let moves=[];
+  let hold=this.start;const duration=[800,670,625,570,495][round]*[1,.85,.7][stage];let moves=[];
   const add=(kind,ms,info={})=>moves.push({kind,ms,from:hold,...info});
   add('show',630);
   let prev='';
-  for(let i=0;i<round+3;i++){
-    if((i===1&&round>0)||(i===4&&round===4)){
+  for(let i=0;i<round+3+stage;i++){
+    if((i===1&&(round>0||stage))||(i===4&&(round===4||stage))||(stage===2&&(i===3||i===7))){
       let to=(hold+1+this.pick(this.n-1))%this.n;
-      add('pass',round<3?990:795,{to});hold=to;
+      add('pass',(round<3?990:795)*[1,.86,.75][stage],{to});hold=to;
       add('hide',300)
     }
     let left=Array.from({length:this.n},(_,k)=>k),pairs=[];
@@ -76,7 +76,7 @@ class Cats{
     let b=(a+1+this.pick(this.n-1))%this.n;
     if([a,b].sort().join('')===prev){b=left.find(k=>k!==a&&k!==b)}
     prev=[a,b].sort().join('');pairs.push([a,b]);left=left.filter(c=>c!==a&&c!==b);
-    if(this.n===4&&i%2===1)pairs.push(left);
+    if(this.n===4&&(stage===2||i%2===1))pairs.push(left);
     add('swap',duration,{pairs});for(let [p,q] of pairs)hold=hold===p?q:hold===q?p:hold;
     add('hide',round===0?135:85)
   }
@@ -133,7 +133,14 @@ class Net{
  get aim(){return 210+Math.sin(this.clock/780-.32)*143}
  get live(){return this.mode!=='done'}
  get radius(){return 75}
- swim(f){return {x:((f.x+this.clock*f.v/1000+65)%550+550)%550-65,y:f.y+Math.sin(this.clock*.0027+f.phi)*11}}
+ // The tide moves the shoals, never the net. Integrate the speed analytically
+ // so drawing a frame, resuming, or dropping frames cannot change a catch.
+ get tideRate(){return this.stage===2 ? 1.85+1.2*Math.sin(this.clock/640) : this.stage===1 ? 1.6 : 1}
+ get swimTime(){return this.stage===2 ? this.clock*1.85+768*(1-Math.cos(this.clock/640)) : this.stage===1 ? 1.6*this.clock : this.clock}
+ swim(f){
+  const age=this.swimTime, rise=this.stage===2 ? -10*Math.sin(this.clock/640+f.x*.003) : 0;
+  return {x:((f.x+age*f.v/1000+65)%550+550)%550-65,y:f.y+Math.sin(age*.0027+f.phi)*11+rise}
+ }
  cast(center=this.aim){
    if(this.mode==='done'){this.reset();this.fx('go');return}
    if(this.mode!=='aim')return;
@@ -252,7 +259,7 @@ class Paint{
   const c=this.c,init=g.mode==='ready',ans=g.mode==='answer',ask=g.mode==='guess',mix=g.live;
   c.drawImage(this.img.catbg,0,0,420,748);
   this.title('谁偷吃了',65,ink,apricot);
-  this.txt('第 '+(g.round+1)+' / 5 关   ·   '+(g.stars||0)+' 星',210,144,21,ink);
+  this.txt('第 '+(g.round+1)+' / 5 轮   ·   '+(g.stars||0)+' 星',210,144,21,ink);
   const spacing=390/g.n,sz=g.n===3?134:101,slot=n=>15+(n+.5)*spacing;
   let m=g.move;
   const pass=mix&&m.kind==='pass',slow=g.slow&&mix;
@@ -281,14 +288,14 @@ class Paint{
    this.txt(letters[n],x,447,26,ok||no||ask?cream:ink,60,900,1);
    if(ask)this.hit('cat'+n,'选 '+letters[n],x-spacing/2,257,spacing,220)
   }
-  let msg=init?'盯紧这条鱼':ans?g.right?(g.round===4?'五关全过！':'找到了！'):'是 '+letters[g.answer]+' 偷吃了':ask?'鱼在谁那里？':slow?'慢放回看':pass?'小鱼跳走了！':'别跟丢了';
+  let msg=init?'盯紧这条鱼':ans?g.right?(g.round===4?'五轮全过！':'找到了！'):'是 '+letters[g.answer]+' 偷吃了':ask?'鱼在谁那里？':slow?'慢放回看':pass?'小鱼跳走了！':'别跟丢了';
   this.txt(msg,210,542,35,ans?(g.right?green:red):ink,390,900,1.6);
-  let tip=init?'换位后找鱼，一次猜中得 3 星':ans?g.right?(g.round===0?'下一关，小猫会把鱼传走':g.round===2?'下一关，四只猫一起换位':g.round===4?'五关共得 '+g.stars+' 星':'下一关，小猫会跑得更快'):'你选了 '+letters[g.chosen]+'，慢放看它去了哪儿':ask?'点小猫或它下面的字母':slow?'蓝鱼会标出正确路线':g.round>0?'盯着鱼，它会换主人':'记住有鱼的那只猫';
+  let tip=init?'换位后找鱼，一次猜中得 3 星':ans?g.right?(g.round===0?'下一轮，小猫会把鱼传走':!g.stage&&g.round===2?'下一轮，四只猫一起换位':g.round===4?'五轮共得 '+g.stars+' 星':'下一轮，小猫会跑得更快'):'你选了 '+letters[g.chosen]+'，慢放看它去了哪儿':ask?'点小猫或它下面的字母':slow?'蓝鱼会标出正确路线':g.round>0?'盯着鱼，它会换主人':'记住有鱼的那只猫';
   this.txt(tip,210,594,20,ink,385,700,.25);
   if(init)this.key('start','开始挑战',40,634,340,73,apricot,cream,32);
   if(ans){
     this.key('slow','慢放回看',22,638,166,65,ink,cream,22);
-    this.key('start',g.right?(g.round===4?'查看成绩':'下一关'):'重试本关',202,638,196,65,apricot,cream,24)
+    this.key('start',g.right?(g.round===4?'查看成绩':'下一轮'):'重试本轮',202,638,196,65,apricot,cream,24)
   }
   if(mix){
    this.rect(49,662,322,10,5,'#f3d3ae');this.rect(49,662,322*(g.index+g.u)/g.moves.length,10,5,apricot)
@@ -300,8 +307,32 @@ class Paint{
   c.drawImage(this.img.ocean,0,0,W,H);
   this.title('一网打尽',55,cream,cream);
   this.txt('第 '+Math.min(3,g.casts+Number(aim))+' / 3 网      '+g.points+' 分',210,125,22,cream,340,900,.7);
+  if(g.stage===1||g.stage===2){
+   const tidal=g.stage===2, speed=g.tideRate, time=g.swimTime;
+   const col=tidal?'#5b427eeb':'#00566bea';
+   const change=Math.cos(g.clock/640);
+   const name=tidal?(speed<1.05?'潮汐 · 缓流':speed>2.65?'潮汐 · 急流':change>0?'潮汐 · 加速':'潮汐 · 减速'):'追浪 · 鱼群加速';
+   this.rect(91,147,238,35,17,col);
+   this.txt(name,166,164,17,cream,126,800,.25);
+   this.txt('×'+speed.toFixed(1),294,164,17,'#fff5a7',54,800,.25);
+   if(tidal){
+    this.rect(134,187,152,5,2.5,'#12395088');
+    this.rect(134,187,152*(speed/3.05),5,2.5,'#fff5a7');
+   }
+   // Subtle wave trails leave the target outline legible at every speed.
+   const wash=c.createLinearGradient(0,306,0,672);
+   wash.addColorStop(0,'#123a5800');wash.addColorStop(.46,tidal?'#36206647':'#00577220');wash.addColorStop(1,'#123a5800');
+   this.rect(0,306,W,366,0,wash);
+   for(let j=0;j<13;j++){
+    const y=347+(j*71)%247;
+    const side=y>486&&y<552?-1:1;
+    const base=(time*.095+j*109)%566-73;
+    const x=side>0?base:W-base;
+    this.stroke(k=>{k.moveTo(x,y);k.quadraticCurveTo(x-side*15,y+(tidal?6:2),x-side*(8+12*speed),y)},'#fffcee42',1.6)
+   }
+  }
   for(let j=0;j<13;j++){
-   let a=(g.clock*.029+j*37)%295;
+   let a=(g.swimTime*.029+j*37)%295;
    let x=24+(59*j)%367+5*Math.sin(a*.075);
    this.oval(x,650-a,1.5+j%4,1.5+j%4,'#cbfcff44')
   }
@@ -358,6 +389,7 @@ for(const id of ['boss','cats','net'])globalThis.Arcade[id]=api=>{
  const boss=id==='boss',cat=id==='cats',g=new (boss?Boss:cat?Cats:Net)(api.sound,api.rng);
  if(boss){g.reset(api.level);g.locked=api.challenge}
  let painter,active='',zone=[],endTime=0,finished=false,tries=0;
+ if(!boss)g.stage=api.stage||0;
  if(cat)g.stars=0;
  let visibleAim;
  function roundRng(round,attempt){
@@ -372,7 +404,7 @@ for(const id of ['boss','cats','net'])globalThis.Arcade[id]=api=>{
      let caught=g.mode==='caught',detail=caught?(g.late?'松晚了，看到侧脸就松手':'按早了，等老板背过身再按'):g.pass?'躲过 '+g.dodged+' 次巡查 · 共 9 秒可摸鱼':'还差 '+((g.cfg.goal-Math.floor((g.got+.000001)/100)*100)/1000).toFixed(1)+' 秒 · 绿灯就按住';
      api.finish({score:Math.floor((g.got+.000001)/100),title:caught?'被老板抓到了':g.pass?'准点下班！':'摸鱼时间不够',detail,eligible:g.pass,next:g.pass&&g.d<2?g.d+1:null})
     }
-    if(cat)api.finish({score:g.stars,title:g.stars===15?'五关一眼看穿':'抓到五只小馋猫',detail:'一次猜中 3 星，重试每次减 1 星，保底 1 星'});
+    if(cat)api.finish({score:g.stars,title:g.stars===15?'五轮一眼看穿':'抓到五只小馋猫',detail:'一次猜中 3 星，重试每次减 1 星，保底 1 星'});
     if(id==='net')api.finish({score:g.points,title:g.points>=50?'网神出海！':g.points>=42?'金鱼满舱！':g.points>=30?'大丰收！':'收网回家',detail:'三网捞到 '+g.count+' 条鱼 · 最好一网 '+g.bestHaul+' 分'})
  }
  function step(dt){
@@ -417,7 +449,7 @@ for(const id of ['boss','cats','net'])globalThis.Arcade[id]=api=>{
     if(k===' '||k==='Enter')down(cat?270:210,665)
  }
  return {draw,step(dt){if(cat&&g.mode==='answer')g.since+=dt;step(dt)},down,up,pause:up,key,
-  static(){return boss&&!g.live||cat&&(g.mode==='guess'||g.mode==='answer')},status(){return boss?(g.phase==='red'?'正面，别按':g.phase==='yellow'?'侧脸，松开':g.held?'摸鱼中':'背对，按住')+'，'+g.sec+' 秒':cat?'第 '+(g.round+1)+' 关，'+(g.mode==='guess'?'选出藏鱼的小猫':g.mode==='answer'?'答案 '+letters[g.answer]:g.live?'换位中':'点击开始挑战'):'已撒 '+g.casts+' 网，'+g.points+' 分'}}
+  static(){return boss&&!g.live||cat&&(g.mode==='guess'||g.mode==='answer')},status(){return boss?(g.phase==='red'?'正面，别按':g.phase==='yellow'?'侧脸，松开':g.held?'摸鱼中':'背对，按住')+'，'+g.sec+' 秒':cat?'第 '+(g.round+1)+' 轮，'+(g.mode==='guess'?'选出藏鱼的小猫':g.mode==='answer'?'答案 '+letters[g.answer]:g.live?'换位中':'点击开始挑战'):'已撒 '+g.casts+' 网，'+g.points+' 分'}}
 }
 
 })();

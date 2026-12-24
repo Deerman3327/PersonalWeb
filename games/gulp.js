@@ -3,7 +3,7 @@
 const pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos;
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
 const sea='#09395a',milk='#fff7d9';
-const W=420,H=748,DURATION=48,A=7,B=35,bottom=643;
+const W=420,H=748,DURATION=48,bottom=643;
 function fill(c,col){c.fillStyle=col;c.fill()}
 function path(c,col,draw){
  c.beginPath();draw(c);fill(c,col)
@@ -133,7 +133,12 @@ function fish(c,kind,x,y,r,dir,t,hostile,tilt=0,snap=0,shield=0,champion=false){
  c.restore()
 }
 globalThis.Arcade.gulp=function(api){
- const rnd=api.rng;
+ const rnd=api.rng,stage=clamp(api.stage|0,0,2);
+ const A=7+stage,B=35+stage*7;
+ const rushFor=[.42,.46,.48][stage],dash=[348,388,422][stage];
+ // Positive velocities go right. The flow eases through zero before reversing.
+ const tide=()=>stage?Math.sin(time*Math.PI/(stage===1?5.3:4.3))*(stage===1?43:56):0;
+ let school=null,schoolCount=0,nextSchool=4.5;
  let clock=0,time=0,phase=0,endDelay=0,result,bg;
  let hp=3,count=0,streak=0,record=0,chain=0,score=0,size=1;
  let banner='',notice=0,flash=0,shine=0;
@@ -149,8 +154,13 @@ globalThis.Arcade.gulp=function(api){
  for(const q of spots)spawn(0,...q);
  spawn(2,78,303,1);spawn(2,348,529,-1);spawn(3,330,194,-1);
  const shark=world.find(f=>f.kind===3);
- let rush=0,attack=5.6,dirX=0,dirY=0,evade=0;
- const threat=f=>f.kind>size;
+ let rush=0,attack=[5.6,4.9,4.3][stage],dirX=0,dirY=0,evade=0;
+ // After growth the crown shark alternates red counterattacks with golden
+ // openings. The ring and HUD both use this timer, also in silent play.
+ let chase=0;
+ const redFor=stage===1?2.18:2.45,openFor=stage===1?1.85:1.26;
+ const counter=()=>stage>0&&size===3&&chase%(redFor+openFor)<redFor;
+ const threat=f=>f.kind>size||f===shark&&counter();
  const setNotice=(str,d=.95)=>{notice=d;banner=str};
  const setTarget=(x,y)=>{p.tx=clamp(x,18,W-18);p.ty=clamp(y,135,bottom)};
  function start(){
@@ -182,8 +192,8 @@ globalThis.Arcade.gulp=function(api){
   if(won)score+=150+9*Math.ceil(DURATION-time);
   api.sound(won?'win':'end');api.buzz(won?45:25);
   let detail=won?'吞鲨成功 · 剩 '+Math.ceil(DURATION-time)+' 秒 · 最高 '+record+' 连吃':hp===0?'避开红鱼，长大后再追它':'先吃成群的小鱼，连吃能多拿分';
-  if(size===3&&!won)detail='最后差一口！追上戴皇冠的鲨鱼';
-  result={score,title:won?'加冕海底之王':hp===0?'被红鱼咬到了':'时间到了',detail};
+  if(size===3&&!won)detail=stage?'红环躲开，变成金环时再靠近':'最后差一口！追上戴皇冠的鲨鱼';
+  result={score,won,title:won?'加冕海底之王':hp===0?'被红鱼咬到了':'时间到了',detail};
   setNotice(won?'翻身了！+'+(150+9*Math.ceil(DURATION-time))+' 分':result.title,3)
  }
  function eat(f){
@@ -196,7 +206,8 @@ globalThis.Arcade.gulp=function(api){
     spray(f.x,f.y,'#bafad0',8,90);api.sound('pop');return
    }
    streak=chain>0?streak+1:1;chain=1.75;record=Math.max(record,streak);
-   const add=(f.kind===0?10:30)+5*Math.min(4,streak-1);
+   // Normalize the longer courses to the same score scale as the beginner sea.
+   const add=Math.round(((f.kind===0?10:30)+5*Math.min(4,streak-1))*35/B);
    score+=add;count+=f.kind===0?1:3;
    spray(f.x,f.y,'#c3ffda',9,100);popup(f.x,f.y-33,'+'+add,'#fff796');
    api.tone(375*2**(Math.min(streak,12)/12),.12,'sine',.105,660+streak*35);
@@ -212,19 +223,28 @@ globalThis.Arcade.gulp=function(api){
      if(shark.x<110||shark.x>310)dx=210-shark.x;
      if(shark.y<232||shark.y>565)dy=398-shark.y;
      const norm=Math.hypot(dx,dy)||1;dirX=dx/norm;dirY=dy/norm;
-     setNotice('轮到你追了！',1.2)
+     if(stage)p.shield=.91;
+     setNotice(stage?'先躲红环，金环再追！':'轮到你追了！',1.2)
     }
     api.sound('perfect');api.buzz(26);spray(p.x,p.y,'#ffdf4b',23,175)
    }
    if(size<3)spawn(f.kind)
  }
- function bite(f){
-  hp--;p.shield=2.5;streak=0;chain=0;flash=.35;
+ function bite(f,spines=false){
+  hp--;p.shield=[2.5,1.85,1.45][stage];streak=0;chain=0;flash=.35;
   let dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy)||1;
   setTarget(p.x+86*dx/d,p.y+86*dy/d);
   api.sound('miss');api.buzz(34);
-  spray(p.x,p.y,'#ff816a',11,110);setNotice('躲开红鱼，护盾保护中');
-  if(hp===0)end(false)
+  spray(p.x,p.y,'#ff816a',11,110);setNotice(spines?'躲开刺球，护盾保护中':'躲开红鱼，护盾保护中');
+  if(size===3&&stage&&f===shark){
+    // Drive the shark clear after a collision; it cannot camp on the player.
+    dirX=-dx/d;dirY=-dy/d;evade=.59;
+    setNotice('红环不能碰，等它变金色')
+  }
+  if(hp===0){
+    end(false);
+    if(spines){result.title='撞到刺球了';result.detail='看到红色航道，往上或往下躲';setNotice(result.title,3)}
+  }
  }
  function hunt(dt){
   const f=shark;
@@ -234,8 +254,10 @@ globalThis.Arcade.gulp=function(api){
   if(size===3){
    // Flee in an arc; turn away from the wall instead of hiding offscreen.
    let slide=sin(time*2.7);
-   vx=-142*dx/d+79*dy/d*slide;vy=-142*dy/d-79*dx/d*slide;
+   const flee=142+stage*21;
+   vx=-flee*dx/d+(79+stage*12)*dy/d*slide;vy=-flee*dy/d-(79+stage*12)*dx/d*slide;
    vx+=(210-f.x)*.32;vy+=(398-f.y)*.24;
+   if(counter()){vx=dx/d*(127+stage*23);vy=dy/d*(127+stage*23)}
    if(evade>0){
     evade-=dt;vx=dirX*348;vy=dirY*348;
     if((f.x<=36&&dirX<0)||(f.x>=384&&dirX>0))dirX*=-1;
@@ -243,16 +265,79 @@ globalThis.Arcade.gulp=function(api){
    }
   }else if(time<2.35){vx=-27;vy=9*sin(3*time)}
   else if(rush>0){
-   if(rush<.42){vx=dirX*348;vy=dirY*348}
+   if(rush<rushFor){vx=dirX*dash;vy=dirY*dash}
   }else if(attack<0&&d>130){
-   dirX=dx/d;dirY=dy/d;rush=1.14;attack=4.35;api.sound('warn')
+   dirX=dx/d;dirY=dy/d;rush=[1.14,1.14,1.11][stage];attack=[4.35,3.85,3.4][stage];api.sound('warn')
   }else{
-   let v=45+Math.min(58,time*1.25);
+   let v=45+stage*8+Math.min(58,time*1.25);
    vx=v*dx/d+10*sin(time*2.4);vy=v*dy/d+17*sin(time*1.5)
   }
   if(Math.abs(vx)>4)f.dir=vx>0?1:-1;
   f.tilt+=(clamp(vy*.006,-.56,.56)-f.tilt)*dt*8;
   f.x=clamp(f.x+vx*dt,34,386);f.y=clamp(f.y+vy*dt,155,639)
+ }
+ // A convoy of two red spiny pufferfish. Its path is fixed when the warning
+ // appears, and cannot follow the player after that. Leave a clear retreat.
+ function spines(){
+   if(!school)return [];
+   const {sign,y,since}=school;
+   return [0,1].map(j=>({x:(sign>0?-28:448)+sign*(since*214-j*86),y}))
+ }
+ function advanceConvoy(){
+   if(stage!==2)return;
+   if(!school&&time>=nextSchool&&size<3){
+     const sign=schoolCount++%2?1:-1;
+     school={sign,y:clamp(p.y,201,572),starts:time+1.15,since:-1.15};
+     nextSchool=time+4.8
+   }
+   if(!school)return;
+   school.since=time-school.starts;
+   if(school.since>2.75){school=null;return}
+   if(school.since<0||p.shield>0)return;
+   for(const f of spines()){
+     if(Math.hypot(f.x-p.x,f.y-p.y)<p.r*.75+15){bite(f,true);break}
+   }
+ }
+ function drawConvoy(c){
+   if(!school||phase!==1)return;
+   const {sign,y,since}=school;
+   if(since<0){
+     c.save();c.globalAlpha=.77+.15*sin(time*12);
+     box(c,0,y-27,420,54,0,'#f6184530');
+     c.setLineDash([8,7]);
+     for(const dy of [-27,27])line(c,'#ffe1d2',2,c=>{c.moveTo(0,y+dy);c.lineTo(W,y+dy)});
+     c.setLineDash([]);
+     const tx=sign===1?62:358;
+     box(c,tx-48,y-18,96,36,18,'#be2746');
+     label(c,'刺球来了',tx,y,17,'#fffbee');
+     for(let i=0;i<6;i++){
+       const x=tx+sign*(70+i*50+(time*32)%24);
+       line(c,'#fff4cf',3,c=>{c.moveTo(x,y-9);c.lineTo(x+sign*9,y);c.lineTo(x,y+9)})
+     }
+     c.restore();return
+   }
+   for(const {x,y} of spines()){
+     c.save();c.translate(x,y);
+     for(let i=0;i<10;i++){c.rotate(tau/10);path(c,'#ffe2bf',c=>{c.moveTo(-5,-14);c.lineTo(0,-24);c.lineTo(5,-14)})}
+     oval(c,0,0,18,18,'#d51f45');oval(c,0,-2,16,14,'#ff4f4c');
+     for(const k of [-1,1]){
+       oval(c,k*7,-3,5,5,'#ffebce');oval(c,k*7+sign,-3,2.7,3.2,'#251d42');
+       line(c,'#48193c',2.5,c=>{c.moveTo(k*11,-11);c.lineTo(k*2,-7)})
+     }
+     oval(c,0,7,3,2.5,'#431e34');c.restore()
+   }
+ }
+ function drawFlow(c){
+   if(!stage||phase!==1)return;
+   const drift=tide(),dir=Math.sign(drift);
+   c.save();c.globalAlpha=.18+.42*Math.abs(drift)/56;
+   for(let j=0;j<9;j++){
+    const x=dir>0?((j*191+time*109)%522)-51:471-((j*191+time*109)%522),y=144+56*j+sin(time*2+j)*4;
+    line(c,'#d2ffff',2,c=>{
+      c.moveTo(x-dir*46,y);c.lineTo(x,y);c.moveTo(x-dir*8,y-5);c.lineTo(x,y);c.lineTo(x-dir*8,y+5)
+    })
+   }
+   c.restore()
  }
  function step(dt){
   if(phase===3)return;
@@ -263,6 +348,8 @@ globalThis.Arcade.gulp=function(api){
   notice-=dt;flash-=dt;shine-=dt;p.bite-=dt;
   if(phase===2){endDelay-=dt;if(endDelay<=0){phase=3;api.finish(result)}return}
   time=Math.min(DURATION,time+dt);p.shield-=dt;chain-=dt;
+  if(stage&&size===3)chase+=dt;
+  if(stage)setTarget(p.tx+tide()*dt,p.ty);
   if(keys.size){
    const key=a=>Number(keys.has('Arrow'+a));
    setTarget(p.tx+dt*292*(key('Right')-key('Left')),p.ty+dt*292*(key('Down')-key('Up')))
@@ -274,8 +361,10 @@ globalThis.Arcade.gulp=function(api){
   p.r+=([0,23,33,47][size]-p.r)*Math.min(dt*12,1);
   for(let f of world){
    if(f===shark)continue;
-   f.x+=f.dir*f.speed*dt;
-   f.y=clamp(f.y+sin(time*2+f.seed)*dt*23,145,642);
+   // Swimmers travel in surges with the current, leaving short catch windows.
+   const boost=stage?(1+.12*stage+.19*sin(time*2+f.seed)):1;
+   f.x+=(f.dir*f.speed*boost+tide()*.38)*dt;
+   f.y=clamp(f.y+sin(time*2+f.seed)*dt*(23+stage*12),145,642);
    if(f.x>W+f.r+23||f.x<-(f.r+23)){
     f.x=f.dir>0?-f.r-13:W+f.r+13;f.y=150+rnd()*477;
    }
@@ -291,6 +380,7 @@ globalThis.Arcade.gulp=function(api){
   for(let f of world){
     if(p.shield<=0&&threat(f)&&Math.hypot(p.x-f.x,(p.y-f.y)*1.15)<(p.r+f.r)*.72){bite(f);break}
   }
+  if(phase===1)advanceConvoy();
   if(time>=DURATION&&phase===1)end(false)
  }
  function hud(c){
@@ -302,7 +392,9 @@ globalThis.Arcade.gulp=function(api){
   line(c,tc,2,c=>c.arc(317,34,9,0,tau));line(c,tc,2,c=>{c.moveTo(317,28);c.lineTo(317,34);c.lineTo(321,36)});
   label(c,t+' 秒',358,34,19,tc,800,57);
   if(size===3){
-   box(c,36,55,348,29,14,'#ffdd71');label(c,phase<2?'吃掉戴皇冠的鲨鱼！':world.includes(shark)?'就差最后一口了！':'新任海底之王，登场！',210,69,17,sea)
+   const red=phase<2&&counter();
+   const attackText=stage?(red?'红环反扑！拉开距离':'金环出现，快吃掉它！'):'吃掉戴皇冠的鲨鱼！';
+   box(c,36,55,348,29,14,red?'#bc294c':'#ffdd71');label(c,phase<2?attackText:world.includes(shark)?'就差最后一口了！':'新任海底之王，登场！',210,69,17,red?milk:sea)
   }else{
    const goal=size===1?A:B-A,n=size===1?count:count-A;
    label(c,size===1?'小鱼':'大鱼',54,68,17,'#046578');
@@ -327,19 +419,27 @@ globalThis.Arcade.gulp=function(api){
     line(c,'#dcfffc5e',1.2,c=>c.arc(x,y,r,0,tau));oval(c,x-1.4,y-1,1.1,1.1,'#ffffffaa')
    }else oval(c,x,y,r*.39,r*.39,'#eaffff57')
   }
-  if(rush>.42&&size<3&&phase===1){
+  drawFlow(c);
+  if(rush>rushFor&&size<3&&phase===1){
    c.save();c.setLineDash([5,10]);
-   line(c,'#ffe6dbdb',4,c=>{c.moveTo(shark.x,shark.y);c.lineTo(shark.x+dirX*145,shark.y+dirY*145)});
+   line(c,'#ffe6dbdb',4,c=>{c.moveTo(shark.x,shark.y);c.lineTo(shark.x+dirX*(stage?dash*rushFor:145),shark.y+dirY*(stage?dash*rushFor:145))});
    c.restore()
   }
   for(let type of [0,2,3])for(let f of world){
    if(f.kind!==type)continue;
    let x=f.x+(phase?0:6*sin(t*1.4+f.seed)),y=f.y+(phase?0:3*sin(t*2.4+f.seed));
    if(f===shark&&size===3){
-    oval(c,x,y,62+sin(t*7)*3,50,'#fec85345');
-    for(let j=0;j<5;j++)sparkle(c,x+cos(t+j*tau/5)*57,y+sin(t+j*tau/5)*46,6,'#ffee7b')
+    const red=counter();
+    oval(c,x,y,62+sin(t*7)*3,50,red?'#e524384f':'#fec85345');
+    if(stage){
+      const cycle=chase%(redFor+openFor);
+      const fraction=red?cycle/redFor:(cycle-redFor)/openFor;
+      line(c,'#10355b6b',7,c=>c.arc(x,y,53,0,tau));
+      line(c,red?'#ff5c65':'#ffec63',7,c=>c.arc(x,y,53,-pi/2,tau*(1-fraction)-pi/2))
+    }
+    if(!red)for(let j=0;j<5;j++)sparkle(c,x+cos(t+j*tau/5)*57,y+sin(t+j*tau/5)*46,6,'#ffee7b')
    }
-   const windup=f===shark&&phase===1&&size<3&&rush>.42;
+   const windup=f===shark&&phase===1&&size<3&&rush>rushFor;
    if(windup)x+=sin(t*53)*2;
    fish(c,f.kind,x,y,f.r,f.dir,t+f.seed,threat(f),f.tilt);
    if(windup){
@@ -347,6 +447,7 @@ globalThis.Arcade.gulp=function(api){
     oval(c,tx,y-40,12,12,'#fff7de');label(c,'!',tx,y-40,19,'#d22947')
    }
   }
+  drawConvoy(c);
   const py=p.y+(phase?0:6*sin(t*2.8));
   if(shine>0){
    let k=1-shine/.62;
@@ -373,8 +474,8 @@ globalThis.Arcade.gulp=function(api){
    label(c,'你',p.x,py-51,17);
    let h=cos(t*3)*17;
    box(c,41,566,338,126,32,'#09325459');box(c,41,562,338,126,32,'#fff9e6');
-   label(c,'吃小鱼，躲红鱼',210,591,27,sea,900);
-   label(c,'长大两次，就能反吃鲨鱼',210,623,17,'#285e70',600);
+   label(c,['吃小鱼，躲红鱼','逆流追逐','深海突围'][stage],210,591,27,sea,900);
+   label(c,['长大两次，就能反吃鲨鱼','水流会变向，逆流时多划一点','避开红色航道，刺球会横穿鱼群'][stage],210,623,17,'#285e70',600);
    box(c,99,642,222,54,27,'#d97513');box(c,99,638,222,53,26,'#ffb333');
    line(c,sea,2.3,c=>{c.moveTo(119,665);c.lineTo(163,665);c.moveTo(124,660);c.lineTo(119,665);c.lineTo(124,670);c.moveTo(158,660);c.lineTo(163,665);c.lineTo(158,670)});
    oval(c,141+h,665,9,9,sea);oval(c,141+h,665,6,6,'#fffad9');
@@ -385,7 +486,7 @@ globalThis.Arcade.gulp=function(api){
   }
   if(phase===1&&notice<=0){
    const isChain=chain>0&&streak>1&&size<3;
-   const msg=size===3?'吞下皇冠鲨就赢了':size===2?'吃绿鱼，躲红鲨':'吃小鱼，躲红鱼';
+   const msg=size===3?(counter()?'红环躲，金环追':'吞下皇冠鲨就赢了'):size===2?'吃绿鱼，躲红鲨':'吃小鱼，躲红鱼';
    box(c,93,684,234,44,22,'#042c50cb');
    if(isChain){
     label(c,streak+' 连吃',164,706,20,'#ffea79');
@@ -395,6 +496,12 @@ globalThis.Arcade.gulp=function(api){
   if(flash>0){
    const g=c.createRadialGradient(210,374,160,210,374,410);g.addColorStop(0,'#fb4d4600');g.addColorStop(1,'rgba(254,80,71,'+flash*1.7+')');
    c.fillStyle=g;c.fillRect(0,0,W,H)
+  }
+  if(stage&&phase===1&&size<3){
+    const d=tide(),reversing=Math.abs(d)<8;
+    box(c,126,102,168,28,14,'#093958c2');
+    const soon=school&&school.since<0;
+    label(c,soon?'快游出红色航道':reversing?'水流换向中':(d>0?'水流向右  →':'←  水流向左'),210,116,16,soon?'#ffd67d':milk)
   }
   if(phase===1&&drag){
    c.globalAlpha=.56;

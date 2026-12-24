@@ -69,7 +69,7 @@ class Bakery{
     if(this.peer)return this.peer[this.round].diff===c.diff?'这份打平':this.peer[this.round].diff>c.diff?'这份你赢了':'这份对方赢了';
     return (early?'早了':'晚了')+' · 往'+(right?'右':'左')+(c.diff>180?'挪':'一点')
   }
-  get alt(){return this.mode==='receipt'?'':(this.mode==='result'&&!this.peer&&this.current.diff>0?'重切这份':'')}
+  get alt(){if(this.level===2||(this.level===1&&this.recut===this.round))return '';return this.mode==='receipt'?'':(this.mode==='result'&&!this.peer&&this.current.diff>0?'重切这份':'')}
   get avg(){return Math.round(this.cuts.reduce((s,c)=>s+c.diff,0)/Math.max(1,this.cuts.length))}
   get award(){
     if(this.peer)return this.wins===this.losses?'打平了！':this.wins>this.losses?'后手赢了':'先手赢了';
@@ -116,7 +116,7 @@ class Bakery{
     if(!this.alt||!this.ready)return false;
     if(this.mode==='receipt'){
       const peer=this.first.slice();this.start(this.games);this.peer=peer;
-    }else{this.mode='aim';this.ms=0;this.improved=false}
+    }else{this.recut=this.round;this.mode='aim';this.ms=0;this.improved=false}
     return true;
   }
   tap(at=this.marker,reverse=this.phase>1){
@@ -411,9 +411,9 @@ if(typeof module==='object' && module.exports)module.exports=api;else root.Baker
 ;
 globalThis.Arcade.half=api=>{
  const game=new BakeryGame.Bakery(CakeAtlas),stage=BakeryPaint.layout(420,748);
- game.start(Math.floor(api.rng()*4));
+ game.start(Math.floor(api.rng()*4));game.level=api.stage||0;
  let mark=game.marker,rev=game.phase>1;
- return {step(dt){game.advance(dt*1000)},draw(c){
+ return {step(dt){game.advance(dt*1000*(game.mode==='aim'?[1,1.22,1.37][game.level]:1))},draw(c){
    BakeryPaint.cloth(c,api.art,420,748,stage.k);
    BakeryPaint.draw(c,api.art,CakeAtlas,game,stage,{});
    mark=game.marker;rev=game.phase>1

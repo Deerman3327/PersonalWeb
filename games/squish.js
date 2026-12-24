@@ -80,7 +80,12 @@ function thump(o,amount){
 }
 globalThis.Arcade.squish=function(api){
   const toys=cast.map((_,i)=>toy(i)),bits=[];
-  let started=false,clock=0,mode=api.challenge?'ready':'free',hand=null;
+  const stage=limit(api.stage|0,0,2);
+  let started=false,clock=0,mode=api.challenge||stage?'ready':'free',hand=null;
+  // In duet and trio rounds each singer keeps a visible order badge.
+  // A completed note opens the next target immediately, not on a fixed beat.
+  const groups=stage===2?[2,3,3,3,3,3,3]:Array(10).fill(2);
+  let group=-1,first=0,end=0,after=0;
   let captured=[],tape=0,duration=0,head=0;
   let beat=-1,elapsed=0,span=0,judged=false,total=0,streak=0,maxStreak=0,hits=0,flash='',glow=0,done=false;
   const seq=[],history=[];
@@ -88,6 +93,17 @@ globalThis.Arcade.squish=function(api){
     let m=Math.floor(api.rng()*(i?3:4));
     if(i&&m>=seq[i-1])m++;
     seq.push(m)
+  }
+  if(stage){
+    let j=0;
+    for(const n of groups){
+      const choices=[0,1,2,3];
+      for(let k=0;k<n;k++){
+        const allowed=choices.filter(v=>k||v!==seq[j-1]);
+        const next=allowed[Math.floor(api.rng()*allowed.length)];
+        choices.splice(choices.indexOf(next),1);seq[j++]=next
+      }
+    }
   }
   function begin(){if(!started){started=true;api.start()}}
   function sing(o,shift=0,soft=false){
@@ -158,15 +174,21 @@ globalThis.Arcade.squish=function(api){
       for(const o of toys){thump(o,-.86);o.sing=.46;sprinkle(o,5,true);api.tone(hz(o.base),.45,'sine',.067,hz(o.base),o.i*.08)}
       return
     }
-    span=[1.22,.98,.83,.69][Math.floor(beat/5)];
+    if(stage){
+      if(beat===end){first=beat;end+=groups[++group]}
+      const base=stage===1?[1.18,.91]:[1.06,.8];
+      span=base[+(beat!==first)]-group*(stage===1?.035:.042);
+    }else span=[1.22,.98,.83,.69][Math.floor(beat/5)];
     api.tone(164,.059,'triangle',.062,130);
   }
   function judge(index){
     if(judged||beat<0||beat>=BEATS)return;
     const who=toys[seq[beat]],win=index===who.i;
     judged=true;glow=.53;
+    if(stage)after=beat+1===end?.46:index===-1?.14:.055;
     if(win){
-      const fast=elapsed<=.47,pts=fast?5:3;
+      const threshold=!stage?.47:stage===1?(beat===first?.51:.37):(beat===first?.46:.32);
+      const fast=elapsed<=threshold,pts=fast?5:3;
       history.push(pts);total+=pts;hits++;maxStreak=Math.max(maxStreak,++streak);
       flash=fast?'正好！ +5':'唱对了 +3';
       who.hit=.42;who.wow=.39;
@@ -240,6 +262,14 @@ globalThis.Arcade.squish=function(api){
     }
     if(mode==='summary'){
       elapsed+=dt;if(elapsed>.91){done=true;api.finish({score:total,title:total===100?'满分主唱':hits===BEATS?'全员到齐':hits>=15?'舞台小明星':'合唱团谢幕',detail:'唱对 '+hits+' / 20 拍 · 最长连击 '+maxStreak+' 拍'});return}
+    }else if(mode==='challenge'&&stage){
+      if(!judged){
+        elapsed+=dt;
+        if(elapsed>=span)judge(-1)
+      }else{
+        after-=dt;
+        if(after<=0){const extra=-after;advanceBeat();elapsed=extra}
+      }
     }else if(mode==='challenge'){
       elapsed+=dt;
       if(!judged&&elapsed>=span){judge(-1);glow=.23}
@@ -266,7 +296,9 @@ globalThis.Arcade.squish=function(api){
       const active=hand?.i===o.i||target===o.i;
       if((pass===1)!==active)continue;
       c.save();
-      if(challenge&&seq[beat]!==o.i&&!o.hit&&!o.shock){
+      const inGroup=stage&&challenge?seq.indexOf(o.i,beat):-1;
+      const waiting=inGroup>=beat&&inGroup<end;
+      if(challenge&&!waiting&&seq[beat]!==o.i&&!o.hit&&!o.shock){
         c.save();c.translate(o.x,o.y);outline(c,o.p);c.fillStyle=INK;c.fill();c.restore();c.globalAlpha=.51
       }
       paintToy(c,o,clock,target===o.i);c.restore()
@@ -277,9 +309,19 @@ globalThis.Arcade.squish=function(api){
       else star(c,a.x,a.y,r*1.35,a.col,a.angle);
       c.restore()
     }
+    if(challenge&&stage){
+      for(let j=first;j<end;j++){
+        const o=toys[seq[j]],next=j===beat&&!judged,answered=j<history.length;
+        const x=o.x-55,y=o.y-62,r=next?25:20;
+        ellipse(c,x,y+3,r+3,r+3,INK);
+        ellipse(c,x,y,r+2,r+2,CREAM);
+        ellipse(c,x,y,r,r,answered?(history[j]?'#88efc8':'#ff899d'):next?GOLD:'#304b72');
+        pretty(c,answered?(history[j]?'✓':'×'):String(j-first+1),x,y-1,next?30:24,answered||next?INK:CREAM,900,40)
+      }
+    }
     if(mode==='ready'){
-      pretty(c,'20 拍追光赛',210,75,33,CREAM,900,302);
-      pretty(c,'哪只发光就点哪只，越快分越高',210,121,17,'#d1defc',600,345);
+      pretty(c,['20 拍追光赛','双人接唱','三重奏'][stage],210,75,33,CREAM,900,302);
+      pretty(c,['哪只发光就点哪只，越快分越高','照数字顺序连点 1、2，共十组','先点 1、2 热身，接着连点 1、2、3'][stage],210,121,17,'#d1defc',600,345);
       pill(c,53,314,'开始挑战',GOLD,'#d58638','light');
     }else if(challenge||final){
       pretty(c,total+' 分',96,79,34,GOLD,900,138);
@@ -289,12 +331,16 @@ globalThis.Arcade.squish=function(api){
         roundRect(c,33+j*17.9,117,13.6,7,col)
       }
       const hot=glow>0||final;
-      pretty(c,hot?flash:judged?'等下一拍':'谁亮就点谁',210,646,32,hot?GOLD:CREAM,900);
-      if(challenge&&judged){
+      const cue=stage&&challenge&&!judged?'点 '+(beat-first+1)+' 号':hot?flash:judged?'等下一拍':'谁亮就点谁';
+      pretty(c,cue,210,646,32,hot?GOLD:CREAM,900);
+      if(challenge&&judged&&!stage){
         roundRect(c,108,600,204,5,'#444d78');
         roundRect(c,108,600,204*limit(elapsed/(span+.235),0,1),5,'#b9cbf7')
       }
-      pretty(c,final?'唱对 '+hits+' 拍  ·  最长连击 '+maxStreak+' 拍':streak>=2?'连唱 '+streak+' 拍，继续！':'越快越高分，每拍最多 5 分',210,696,17,'#b9cbf7',600);
+      if(challenge&&stage){
+        const hint=judged?'连唱 '+streak+' 拍':glow>0?flash:'按数字顺序连点';
+        pretty(c,hint+'   ·   第 '+(group+1)+' / '+groups.length+' 组',210,696,17,'#cfdeff',600)
+      }else pretty(c,final?'唱对 '+hits+' 拍  ·  最长连击 '+maxStreak+' 拍':streak>=2?'连唱 '+streak+' 拍，继续！':'越快越高分，每拍最多 5 分',210,696,17,'#b9cbf7',600);
     }else{
       let recording=mode==='record',armed=mode==='armed',playing=mode==='playing';
       let tagline=playing?'合唱团回放':armed?'捏一下开始录':recording?'正在录制':glow>0?flash:'捏一下，唱一声';

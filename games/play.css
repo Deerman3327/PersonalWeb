@@ -52,3 +52,75 @@ canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:18px;bo
 #board:focus{outline:0}#board .pair .ghost{white-space:nowrap;font-size:15px;flex:1 1 auto;padding-inline:0}
 #board .pair .minor{font-size:15px;white-space:nowrap}#board p{overflow-wrap:break-word;text-wrap:balance}
 @media(max-width:355px){#board .pair{gap:5px}#board .pair .minor,#board .pair .ghost{font-size:14px}}
+
+#tour{display:flex;width:min(96%,486px);justify-content:space-between;gap:4px;padding:0 12px;height:36px;flex:none;margin:0 0 6px;background:#e6f0e3;border-radius:12px;color:#165642;font-size:14px;white-space:nowrap}
+#tour span{font-weight:550;font-size:13px}#tour strong{font-size:13px}
+#board button.route{display:grid;text-align:left;border-radius:16px;grid-template-columns:1fr auto;gap:4px;background:#f2eddf;color:var(--ink);padding:13px 16px}
+#board .route.active{box-shadow:0 0 0 2px #188569 inset;background:#e5f4e4}
+#board .route span{font-weight:500;color:#475266;font-size:14px}#board .route i{grid-area:1/2/3/3;align-self:center;color:#116a4b;font-size:13px;font-style:normal}
+#panel{position:fixed;border-radius:0}#board{max-height:min(100%,800px)}
+@media(max-width:364px){#tour{font-size:13px;padding:0 7px}#tour span,#tour strong{font-size:11px}}
+@media(max-height:570px){#tour{height:29px;margin-bottom:2px}}
+body.court{width:min(100%,1080px);color:#23364a;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.court header{width:min(100%,940px)}
+.court #tour{max-width:540px;width:96%;background:#dcefe7;color:#185949}
+.court #zone{flex:0 1 auto;height:min(52vw,552px);padding:0}
+.court #wrap{aspect-ratio:1000/520;max-height:none}
+.court #match{width:min(100%,630px);display:grid;grid-template-columns:1fr 1.1em 4em 1.1em 1fr;align-items:center;text-align:center;gap:10px;font-size:28px;font-weight:950;padding:6px 0 12px;line-height:1.25}
+#match span{font-size:17px;text-align:right;color:#007862}#match span:last-child{text-align:left;color:#bd480c}
+#match b{color:#126950;font-variant-numeric:tabular-nums}#match #rightPt{color:#c45117}
+#match small{font-size:14px;letter-spacing:.1em;font-weight:750;line-height:1.7;border-block:1px solid #ccbda5;color:#75593f}
+#prompt,#coaching{font-weight:750;text-align:center;color:#164a44}
+#prompt{font-size:17px;margin:14px 0 10px}
+#coaching{font-size:14px;font-weight:550;color:#5e675d;margin:12px 0}
+#pad{width:min(98%,730px);display:flex;gap:clamp(8px,1.5vw,16px);align-items:center;justify-content:center;padding:0 8px 7px;touch-action:none}
+#pad button{flex:none;width:clamp(54px,14.25vw,80px);aspect-ratio:1/1;display:flex;flex-direction:column;touch-action:none;border-radius:50%;color:#173f45;background:#e0f1e8;box-shadow:inset 0 2px 1px #ffffff96,0 5px 0 #92bbac,0 7px 6px #534f3f30;font-size:18px;font-weight:850;border:1.5px solid #a5cebd;transition:transform 55ms}
+#pad .move{display:flex;gap:6px;margin-right:auto}
+#pad .move button{width:clamp(52px,14vw,82px);border-radius:36%}
+#pad svg{width:30px;height:30px;stroke-width:3}#pad kbd{font:bold 12px system-ui;opacity:.8}
+#pad [data-act=drop]{background:#ffe9ae;color:#824714;box-shadow:inset 0 2px 1px #ffffff96,0 5px 0 #dca357,0 7px 6px #534f3f30;border-color:#e9bd71}
+#pad [data-act=swing]{width:clamp(69px,18vw,98px);font-size:21px;background:#ff884d;color:#482111;border-color:#df682a;box-shadow:inset 0 2px 2px #ffd582,0 6px 0 #c05221,0 7px 6px #534f3f30}
+#pad.hot [data-act=swing]{background:#ffc744;outline:4px solid #ffd66e70;outline-offset:5px}
+#pad button.on,#pad button:active{transform:translateY(4px);box-shadow:0 2px 0 #58453060;filter:saturate(1.35)}
+@media(pointer:coarse),(max-width:650px){#pad kbd{display:none}}
+@media(max-width:600px) and (orientation:portrait){
+ body.court{justify-content:flex-start;background:linear-gradient(#fcf9f2,#fcf9f2 59%,#f4efe0)}
+ .court #tour{margin-bottom:0}
+ .court #match{margin-top:clamp(3px,4vh,36px);padding-bottom:16px;gap:6px;grid-template-columns:1fr 1em 3em 1em 1fr}
+ .court canvas{border-radius:0}
+ #pad{margin-top:clamp(2px,2.5vh,26px);gap:2.6vw;padding:0 3vw 8px;display:grid;width:100%;grid-template-columns:1fr 16vw 20vw;grid-template-rows:15vw 19vw}
+ #pad .move{grid-area:1/1/3/2;gap:1.6vw}
+ #pad .move button{width:17vw;aspect-ratio:4/5}
+ #pad [data-act=jump]{grid-area:1/2/2/3;align-self:end}
+ #pad [data-act=drop]{grid-area:1/3/2/4;justify-self:center;align-self:end}
+ #pad [data-act=swing]{grid-area:2/2/3/4;justify-self:stretch;width:100%;aspect-ratio:auto;height:100%;border-radius:99px;font-size:23px}
+ #pad button{width:15vw;font-size:clamp(14px,4vw,19px)}#coaching{margin-top:clamp(5px,3.2vh,35px)}
+ #prompt{margin-top:clamp(10px,2.6vh,25px)}
+}
+@media(max-height:650px) and (orientation:portrait){.court #match,#pad,#coaching{margin:5px 0}.court #match{padding:2px 0}#prompt{margin:7px 0}}
+@media(max-height:560px) and (orientation:landscape){
+ .court header{height:37px}.court header h1{font-size:0}
+ .court #tour{position:absolute;top:calc(3px + env(safe-area-inset-top));width:43%;left:25%;z-index:1;margin:0;font-size:12px;padding:0 8px}
+ .court #tour span{font-size:11px}
+ .court #match{font-size:20px;padding:0 0 4px;gap:4px}
+ #match span,#match small{font-size:12px}
+ .court #zone{max-height:calc(100dvh - 134px);height:52vw}
+ #pad{padding:0;gap:8px;width:98%;max-width:830px}
+ #pad button,#pad .move button{width:min(9.2vw,14vh);font-size:14px}
+ #pad [data-act=swing]{width:min(11vw,16vh);font-size:16px}
+ #pad kbd,#coaching{display:none}
+ #prompt{height:0;transform:translate(-4vw,4.7vh);margin:0;font-size:14px}
+}
+@media(max-height:560px) and (max-width:695px) and (orientation:landscape){
+ .court #tour span{display:none}#prompt{font-size:12px}
+}@media(min-height:651px) and (max-width:600px) and (orientation:portrait){
+ .court #match{margin-top:clamp(8px,calc(10dvh - 40px),56px)}
+ #pad{margin-top:clamp(10px,calc(52dvh - 78vw - 32px),15dvh)}
+ .court #coaching{margin-bottom:14px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ body.court{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ .court #tour{max-width:44%;left:50%;transform:translateX(-54%);width:40%}
+ .court #zone{max-height:calc(100dvh - 145px)}
+ #pad button,#pad .move button{width:clamp(42px,14vh,68px)}#pad [data-act=swing]{width:clamp(50px,16vh,78px)}
+}

@@ -10,9 +10,71 @@ const format=n=>(id==='boss'||id==='half'?(n/10).toFixed(1):String(n))+' '+(info
 const newSeed=()=>1+Math.floor(Math.random()*2147483646);
 function rng(init){let s=init;return ()=>{s=Math.imul(s,1664525)+1013904223>>>0;return s/4294967296}}
 function localDay(){let now=new Date();return now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate()}
+const court=id==='smash';
+const stages={
+ boss:[['实习期','3 次巡查 · 摸鱼 4.5 秒',45],['转正日','4 次巡查 · 摸鱼 6 秒',60],['突击检查','5 次巡查 · 摸鱼 7.2 秒',72]],
+ smash:[['海风球场','小橘 · 高远球',0],['灯塔球场','阿栗 · 网前吊球',0],['海湾决赛','虎斑 · 跳杀反击',0]],
+ cats:[['小鱼失踪','五轮找鱼 · 9 星',9],['四猫接力','四猫传鱼 · 12 星',12],['连环换手','高速传鱼 · 14 星',14]],
+ net:[['浅湾','三网合计 30 分',30],['追浪','鱼群加速 · 38 分',38],['潮汐','潮水变速 · 42 分',42]],
+ half:[['下午茶','不限重切 · 85 分',850],['加急单','每份可重切一次 · 93 分',930],['一刀定局','不能重切 · 97 分',970]],
+ clean:[['轻擦水雾','擦亮四景 · 8 星',8],['镜像水珠','双刷寻水珠 · 10 星',10],['一笔星图','顺序连星 · 11 星',11]],
+ gulp:[['初探浅海','长大后吞掉皇冠鲨',0],['逆流追逐','逆流中吞掉皇冠鲨',0],['深海突围','躲过鱼阵再吞鲨',0]],
+ squish:[['追光独唱','跟随光点 · 60 分',60],['双人接唱','按序连点 · 70 分',70],['三重奏','一拍三音 · 80 分',80]]
+}[id];
+const progressKey='tour/'+id;
+const route=read(progressKey,{});
+let cleared=Number(route.mask)&7;
+const stageName=i=>'第 '+(i+1)+' 关 · '+stages[i][0];
+function paintTour(){
+ const b=$('tour');
+ b.replaceChildren();node('b',stageName(level),'',b);
+ node('span',stages[level][1],'',b);
+ node('strong','选关 ⌄','',b);
+ b.setAttribute('aria-label',stageName(level)+'，'+stages[level][1]+'，点击选关');
+}
+function choose(){
+ if(!game)return;
+ const live=playing&&!finished;
+ modal('选关');
+ node('p',live?'继续游戏可保留本局，选关会重新开局':'三关都可以直接玩，通关进度保存在本机');
+ stages.forEach(([name,task],i)=>{
+   const btn=button('',()=>newGame({level:i,stageRun:true}),'route'+(level===i?' active':''));
+   node('b',stageName(i),'',btn);node('span',task,'',btn);
+   node('i',cleared&(1<<i)?'已通关':level===i?'当前':'挑战','',btn)
+ });
+ button(finished?'返回结算':live?'继续游戏':'返回游戏',()=>finished?result():go(),'minor')
+}
+$('tour').onclick=choose;
+function saveTour(at){
+ cleared|=Number(read(progressKey,{}).mask)&7;
+ return put(progressKey,{mask:cleared,at})
+}
+function applyStage(i){
+ level=i;paintTour();if(kind==='free')saveTour(level);
+}
+const pad=new Map();
+if(court){
+ for(const b of document.querySelectorAll('[data-act]')){
+  b.oncontextmenu=e=>e.preventDefault();
+  b.onpointerdown=e=>{
+   if(!panel.hidden||finished||!game||e.button!==0)return;
+   e.preventDefault();unlock();advanceInput(e);if(finished)return;
+   b.setPointerCapture(e.pointerId);pad.set(e.pointerId,b);
+   game.control(b.dataset.act,true);b.classList.add('on');draw()
+  };
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{
+   if(!pad.delete(e.pointerId))return;
+   if([...pad.values()].includes(b))return;
+   b.classList.remove('on');advanceInput(e);
+   if(!finished&&panel.hidden)game.control(b.dataset.act,false)
+  });
+  b.onclick=e=>{if(e.detail===0&&game&&panel.hidden&&!finished){unlock();game.control(b.dataset.act,true);game.control(b.dataset.act,false)}}
+ }
+}
+
 const args=new URLSearchParams(location.search);
 const numeric=(key,min,max,fallback)=>{let v=args.get(key);if(!v||!/^\d{1,10}$/.test(v))return fallback;return Number(v)>=min&&Number(v)<=max?Number(v):fallback};
-let seed=numeric('s',1,2147483647,null),target=seed?numeric('p',0,info.max,null):null,level=id==='boss'?numeric('d',0,2,0):0,kind=seed?'friend':'free',game,last,raf=0,playing=false,opponent=null,finished=null,pressed=null,kbd=new Set(),toastId,stored=true,slow=0;
+let seed=numeric('s',1,2147483647,null),target=seed?numeric('p',0,info.max,null):null,level=numeric('d',0,2,!seed&&[1,2].includes(route.at)?route.at:0),kind=seed?'friend':'free',game,last,raf=0,playing=false,opponent=null,finished=null,pressed=null,kbd=new Set(),toastId,stored=true,slow=0;
 let muted=!!read('muted',false),audio,master;
 function unlock(){
  if(muted)return;
@@ -34,13 +96,21 @@ const sound=n=>({press:[410,555],tick:[570],go:[510,831],miss:[300,192],win:[439
 const buzz=n=>{if(!muted&&navigator.vibrate)try{navigator.vibrate(Math.min(n,50))}catch{}};
 function muteUI(){let b=$('mute');b.classList.toggle('muted',muted);b.setAttribute('aria-pressed',String(muted));b.title=muted?'打开声音':'关闭声音';b.setAttribute('aria-label',b.title)}
 $('mute').onclick=()=>{muted=!muted;put('muted',muted);muteUI();if(master)master.gain.value=muted?0:1;if(!muted){unlock();sound('press')}};muteUI();
-const scoreKey=()=>id+'/'+level;
+const scoreKey=()=>(court?'smash2':id)+'/'+level;
 let memory={};
 const historyList=()=>{let l=memory[scoreKey()]??read(scoreKey(),[]);return Array.isArray(l)?l.filter(v=>v&&Number.isInteger(v.score)&&v.score>=0&&v.score<=info.max&&Number.isFinite(v.at)).sort((a,b)=>b.score-a.score||b.at-a.at).slice(0,5):[]};
 let high=0;
 const marks=()=>info.levels?.[level]||info.marks;
 function size(){
  const zone=$('zone'),a=zone.clientHeight-parseFloat(getComputedStyle(zone).paddingBottom);
+ if(court){
+  const w=Math.max(1,Math.floor(Math.min(zone.clientWidth,Math.max(1,a)*1000/520,1060))),h=w*.52;
+  frame.style.width=w+'px';frame.style.height=h+'px';
+  const px=Math.max(1000,Math.round(w*Math.min(devicePixelRatio||1,2.2)));
+  if(canvas.width!==px){canvas.width=px;canvas.height=Math.round(px*.52)}
+  ctx.setTransform(canvas.width/1000,0,0,canvas.height/520,0,0);
+  if(game)draw();return
+ }
  const w=Math.max(1,Math.floor(Math.min(a*420/748,zone.clientWidth,500))),h=w*748/420;
  frame.style.width=w+'px';frame.style.height=h+'px';
  const px=Math.max(420,Math.round(w*Math.min(devicePixelRatio||1,2.3)));
@@ -54,7 +124,11 @@ function draw(){
 function run(t){
  raf=0;if(!panel.hidden||document.hidden||!game||finished)return;
  const now=performance.now();advance(now);
- if(!finished&&(!game.static?.()||slow===0))draw();slow=(slow+1)%12;
+ if(!finished){
+  const still=!!game.static?.();
+  if(!still||slow===0)draw();
+  slow=still?(slow+1)%12:0
+ }
  if(!finished&&panel.hidden)raf=requestAnimationFrame(run)
 }
 function advance(now){
@@ -78,14 +152,16 @@ function go(){
 }
 function newGame(opt={}){
  cancelInput();finished=null;playing=false;slow=0;
- opponent=opt.opponent;kind=opt.kind||'free';level=id==='boss'?opt.level??level:0;seed=opt.seed||newSeed();target=opt.target??null;
+ opponent=opt.opponent;kind=opt.kind||'free';applyStage(opt.level??level);seed=opt.seed||newSeed();target=opt.target??null;
  high=historyList()[0]?.score||0;
  const challenge=kind!=='free';hint.hidden=!challenge;
  if(challenge)hint.textContent=({friend:'同局挑战',daily:'今日挑战',pair:'换人挑战',rival:opponent||'下班联赛',retry:'同局再战'}[kind]||'同局挑战')+(id==='boss'?' · '+mode[level]:'')+(target==null?'':' · 目标 '+format(target));
- const api={art,seed,rng:rng(seed),canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c},best:()=>high,get level(){return level},set level(v){level=v;high=historyList()[0]?.score||0},challenge,sound,tone,buzz,start(){playing=true},finish};
+ const api={art,seed,rng:rng(seed),canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c},best:()=>high,get stage(){return level},get level(){return level},set level(v){applyStage(v);high=historyList()[0]?.score||0},challenge:challenge||(id==='squish'&&(!!opt.stageRun||!!level||args.has('d'))),sound,tone,buzz,start(){playing=true},finish};
  game=Arcade[id](api);wait.hidden=true;size();go()
 }
 function cancelInput(){
+ for(const b of pad.values()){b.classList.remove('on');game?.control?.(b.dataset.act,false)}
+ pad.clear();
  if(pressed!=null){pressed=null;game?.up?.(undefined,undefined,true)}
  if(kbd.size){for(let key of kbd)game?.key?.(key,false);kbd.clear()}
 }
@@ -108,7 +184,7 @@ function say(text){
 async function copy(){
  const url=new URL(location.href);url.hash='';url.search='';url.searchParams.set('s',seed);
  if(finished?.eligible!==false)url.searchParams.set('p',finished.score);
- if(id==='boss')url.searchParams.set('d',level);
+ url.searchParams.set('d',level);
  try{await navigator.clipboard.writeText(url.href);say('同局链接已复制，发给朋友试试')}catch{
  const f=document.createElement('textarea');f.style.cssText='position:fixed;top:0;opacity:0';f.value=url.href;document.body.appendChild(f);f.focus();f.select();
  let copied=false;try{copied=document.execCommand('copy')}catch{}f.remove();if(copied)say('同局链接已复制');else prompt('复制这条同局链接',url.href)
@@ -118,7 +194,9 @@ function finish(o){
  if(finished)return;
  let score=cap(Math.round(o.score)||0,0,info.max),list=historyList();
  const prev=list[0]?.score??null,eligible=o.eligible!==false;
- finished={...o,score,prev,eligible};
+ const pass=id==='boss'?eligible:court||id==='gulp'?!!o.won:score>=stages[level][2];
+ if(pass){cleared|=1<<level;saveTour(kind==='free'?level:read(progressKey,{}).at)}
+ finished={...o,score,prev,eligible,pass,next:pass&&level<2?level+1:null};
  if(eligible){
   list.unshift({score,at:Date.now(),seed});list.sort((a,b)=>b.score-a.score||b.at-a.at);list=list.slice(0,5);
   memory[scoreKey()]=list;stored=put(scoreKey(),list);high=list[0].score
@@ -128,6 +206,9 @@ function finish(o){
 function result(){
  const {score,title,detail,eligible,prev,next}=finished;
  modal(title);
+ node('p',stageName(level)+(finished.pass?(cleared===7?' · 三关全通！':' · 过关！'):' · 未过关'),'accent');
+ if(!finished.pass&&stages[level][2]&&id!=='boss')node('p','还差 '+format(stages[level][2]-score)+' 过关');
+ if(next!=null)button('下一关 · '+stages[next][0],()=>newGame({level:next,stageRun:true}));
  node('strong',format(score),'score');node('p',detail);
  if(target!==null)node('p',!eligible?'这次未过关，挑战目标 '+format(target):score===target?'打成平手！':score>target?'超过目标 '+format(score-target):'还差 '+format(target-score)+' 追平','accent');
  if(!eligible)node('p','躲到最后并达到目标，才能上榜','stat');
@@ -137,18 +218,18 @@ function result(){
   const row=node('div','','path');node('i','','',row).style.width=Math.min(100,score/marks()[2]*100)+'%';
   const labels=node('div','','row');marks().forEach((x,i)=>node(score>=x?'b':'span',['铜','银','金'][i]+' '+format(x),'',labels));
  }
- if(next!=null)button('挑战'+mode[next]+'模式',()=>newGame({level:next}));
+
  if(eligible){
    const place=opponents().filter(o=>o.value>score).length+1;
    const r=opponents()[place-2];
-   node('p',r?'本局第 '+place+' 名 · 还差 '+format(r.value-score)+' 追平'+r.name:'本局联赛第一名！','target')
+   node('p',r?'角色赛第 '+place+' 名 · 还差 '+format(r.value-score)+' 追平'+r.name:score===opponents()[0].value?'并列角色赛第 1 名！':'超过所有角色目标！','target')
  }
  const pair=node('div','','pair');
- button(kind==='free'?'再来一局':'再战同局',()=>kind==='free'?newGame():newGame({kind,seed,level,target,opponent}),next!=null?'minor':'',pair);
+ button(kind==='free'?'再来一局':'再战同局',()=>kind==='free'?newGame({stageRun:id==='squish'}):newGame({kind,seed,level,target,opponent}),next!=null?'minor':'',pair);
  button('复制同局链接',copy,'minor',pair);
  const p=node('div','','pair');
  if(eligible)button('换人比一局',()=>newGame({seed,level,target:score,kind:'pair'}),'ghost',p);
- button('下班联赛',records,'ghost',p);button('换个游戏',()=>location.assign('/games/'),'ghost',p)
+ button('选关',choose,'ghost',p);button('换个游戏',()=>location.assign('/games/'),'ghost',p)
 }
 function opponents(){
  const chars=[
@@ -164,11 +245,11 @@ function opponents(){
 function records(){
  if(!game)return;
  const live=playing&&!finished;
- modal((id==='boss'?mode[level]+' · ':'')+'下班联赛');
+ modal('第 '+(level+1)+' 关 · 下班联赛');
  const list=historyList(),players=opponents();
  if(list.length)players.push({me:true,name:'你',value:list[0].score});
  players.sort((a,b)=>b.value-a.value||Number(!!b.me)-Number(!!a.me));
- node('p',live?'本局已暂停，点对手可另开一局':'选一个对手，试试能不能赢它');
+ node('p',live?'本局已暂停，点对手可另开一局':'选一个游戏角色，挑战它的目标分');
  let previous,rank=0;
  for(const [i,q] of players.entries()){
    if(q.value!==previous)rank=i+1;previous=q.value;
@@ -191,7 +272,7 @@ function pause(){
  modal(playing?'已暂停':info.title);node('p',info.help);
  if(target!==null)node('p','本局目标 '+format(target),'accent');
  button(playing?'继续游戏':'回到游戏',go);
- button(kind==='free'?'重新开局':'重开同局',()=>kind==='free'?newGame():newGame({kind,seed,level,target,opponent}),'minor');if(kind!=='free')button('退出挑战',()=>newGame(),'ghost');button('下班联赛',records,'ghost')
+ button(kind==='free'?'重新开局':'重开同局',()=>kind==='free'?newGame({stageRun:id==='squish'}):newGame({kind,seed,level,target,opponent}),'minor');if(kind!=='free')button('退出挑战',()=>newGame(),'ghost');button('下班联赛',records,'ghost')
 }
 $('pause').onclick=pause;$('rank').onclick=records;
 const xy=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*420/b.width,(e.clientY-b.top)*748/b.height]};
@@ -209,7 +290,7 @@ canvas.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey||!game||e.repeat)return;
  if(e.key==='Escape'){pause();return}
- if(!panel.hidden||finished||!game.key||!/^( |Enter|Arrow(Left|Right|Up|Down)|[1-4abcdABCD])$/.test(e.key)||e.target.closest('button,a'))return;
+ if(!panel.hidden||finished||!game.key||!/^( |Enter|Arrow(Left|Right|Up|Down)|[1-4abcdABCDwjkWJK])$/.test(e.key)||(e.target.closest('button,a')&&(!court||e.key==='Enter'||e.key===' ')))return;
  e.preventDefault();unlock();advanceInput(e);if(finished)return;
  kbd.add(e.key);game.key(e.key,true);if(!finished)draw()
 });
